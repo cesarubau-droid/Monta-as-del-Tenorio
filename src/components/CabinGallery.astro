@@ -7,6 +7,7 @@
  */
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
+import Lightbox from './Lightbox.astro';
 import { cabinGalleries, getMedia } from '../data/media';
 import { useT, fmt } from '../i18n/ui';
 import type { Lang } from '../i18n/routes';
@@ -62,21 +63,7 @@ const label = fmt(t.carousel.label, { name });
       </div>
     )}
 
-    <dialog class="lb" data-cg-dialog aria-label={label}>
-      <div class="lb__inner">
-        <button type="button" class="lb__close" data-lb-close aria-label={t.carousel.close}><Icon name="close" size={24} /></button>
-        <figure class="lb__figure">
-          <img class="lb__img" data-lb-img src={items[0].large} width={items[0].m.width} height={items[0].m.height} alt={items[0].m.alt[lang]} />
-          <figcaption class="lb__caption"><span data-lb-caption>{items[0].caption}</span> <span class="lb__count"><span data-lb-n>1</span> / {total}</span></figcaption>
-        </figure>
-        {total > 1 && (
-          <>
-            <button type="button" class="lb__nav lb__nav--prev" data-lb-prev aria-label={t.carousel.prev}><Icon name="left" size={24} /></button>
-            <button type="button" class="lb__nav lb__nav--next" data-lb-next aria-label={t.carousel.next}><Icon name="right" size={24} /></button>
-          </>
-        )}
-      </div>
-    </dialog>
+    <Lightbox label={label} lang={lang} />
   </div>
 )}
 
@@ -122,35 +109,11 @@ const label = fmt(t.carousel.label, { name });
   .cg__thumb:hover { opacity: 1; }
   .cg__thumb[aria-current='true'] { opacity: 1; border-color: var(--accent); }
   @media (min-width: 640px) { .cg__thumb { width: 96px; } }
-
-  /* Lightbox */
-  .lb {
-    width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0;
-    background: rgba(6, 22, 26, 0.96); color: #fff;
-  }
-  .lb::backdrop { background: rgba(6, 22, 26, 0.9); }
-  .lb__inner { position: relative; height: 100%; display: grid; place-items: center; padding: 64px 16px 24px; }
-  @media (min-width: 900px) { .lb__inner { padding: 64px 88px 32px; } }
-  .lb__figure { display: grid; gap: 12px; justify-items: center; max-width: 100%; max-height: 100%; }
-  .lb__img { max-width: 100%; max-height: calc(100dvh - 160px); width: auto; height: auto; object-fit: contain; }
-  .lb__caption { font-size: var(--fs-sm); color: #e3ecec; text-align: center; }
-  .lb__count { margin-left: 8px; color: var(--celeste-soft); font-weight: 700; letter-spacing: 0.1em; }
-  .lb__close, .lb__nav {
-    position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer;
-    transition: background-color 200ms ease, transform 120ms var(--ease-out);
-  }
-  @media (hover: hover) { .lb__close:hover, .lb__nav:hover { background: rgba(255, 255, 255, 0.18); } }
-  .lb__close:active, .lb__nav:active { transform: scale(0.95); }
-  .lb__close:focus-visible, .lb__nav:focus-visible { outline: 3px solid var(--celeste); outline-offset: 2px; }
-  .lb__close { top: 12px; right: 12px; }
-  .lb__nav { top: 50%; translate: 0 -50%; }
-  .lb__nav--prev { left: 12px; }
-  .lb__nav--next { right: 12px; }
-  @media (max-width: 639px) { .lb__nav { top: auto; bottom: 16px; translate: none; } }
 </style>
 
 <script>
+  import { createLightbox, readItem } from '../scripts/lightbox';
+
   document.querySelectorAll<HTMLElement>('[data-cg]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-cg-track]')!;
     const slides = [...track.querySelectorAll<HTMLElement>('li')];
@@ -158,13 +121,9 @@ const label = fmt(t.carousel.label, { name });
     const nEl = root.querySelector('[data-cg-n]');
     const capEl = root.querySelector('[data-cg-caption]');
     const thumbs = [...root.querySelectorAll<HTMLButtonElement>('[data-cg-thumb]')];
-    const dialog = root.querySelector<HTMLDialogElement>('[data-cg-dialog]')!;
-    const lbImg = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
-    const lbCap = dialog.querySelector('[data-lb-caption]');
-    const lbN = dialog.querySelector('[data-lb-n]');
+    const dialog = root.querySelector<HTMLDialogElement>('[data-lb]')!;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let index = 0;
-    let lbIndex = 0;
 
     const mod = (i: number) => (i + total) % total;
 
@@ -227,49 +186,13 @@ const label = fmt(t.carousel.label, { name });
     });
 
     // ----- Lightbox -----
-    const show = (i: number) => {
-      lbIndex = mod(i);
-      const s = slides[lbIndex].dataset;
-      lbImg.src = s.src ?? '';
-      lbImg.alt = s.alt ?? '';
-      if (s.w) lbImg.width = Number(s.w);
-      if (s.h) lbImg.height = Number(s.h);
-      if (lbCap) lbCap.textContent = s.caption ?? '';
-      if (lbN) lbN.textContent = String(lbIndex + 1);
-    };
+    const photos = slides.map(readItem);
+    const lightbox = createLightbox(dialog, (i) => {
+      if (i !== index) goTo(i);
+      slides[i].querySelector('button')?.focus({ preventScroll: true });
+    });
     root.querySelectorAll<HTMLButtonElement>('[data-cg-open]').forEach((b) =>
-      b.addEventListener('click', () => {
-        show(Number(b.dataset.cgOpen));
-        dialog.showModal();
-        document.documentElement.style.overflow = 'hidden';
-      }),
+      b.addEventListener('click', () => lightbox.open(photos, Number(b.dataset.cgOpen))),
     );
-    dialog.querySelector('[data-lb-close]')?.addEventListener('click', () => dialog.close());
-    dialog.querySelector('[data-lb-prev]')?.addEventListener('click', () => show(lbIndex - 1));
-    dialog.querySelector('[data-lb-next]')?.addEventListener('click', () => show(lbIndex + 1));
-    dialog.addEventListener('keydown', (e) => {
-      if (total < 2) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); show(lbIndex + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(lbIndex - 1); }
-    });
-    // Click on the dark area (not the photo or a button) closes it
-    dialog.addEventListener('click', (e) => {
-      const el = e.target as HTMLElement;
-      if (el === dialog || el.classList.contains('lb__inner')) dialog.close();
-    });
-    // Swipe left/right on touch screens
-    let x0: number | null = null;
-    dialog.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
-    dialog.addEventListener('pointerup', (e) => {
-      if (x0 === null || total < 2) return;
-      const dx = e.clientX - x0;
-      x0 = null;
-      if (Math.abs(dx) > 50) show(lbIndex + (dx < 0 ? 1 : -1));
-    });
-    dialog.addEventListener('close', () => {
-      document.documentElement.style.overflow = '';
-      if (lbIndex !== index) goTo(lbIndex);
-      slides[lbIndex].querySelector('button')?.focus({ preventScroll: true });
-    });
   });
 </script>
