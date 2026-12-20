@@ -84,7 +84,7 @@ const switchHref = switchLangPath(Astro.url.pathname, other);
     position: sticky; top: 0; z-index: 100;
     background: var(--cream);
     color: var(--olive);
-    border-bottom: 1px solid var(--gold);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--olive) 10%, transparent);
   }
   .site-header__inner { display: flex; align-items: center; gap: 8px; min-height: var(--header-h); }
   .brand { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; }
@@ -128,7 +128,7 @@ const switchHref = switchLangPath(Astro.url.pathname, other);
   /* Mobile: collapsible panel */
   .site-nav {
     position: absolute; top: 100%; left: 0; right: 0;
-    background: var(--cream); border-block: 1px solid var(--gold); box-shadow: var(--shadow-md);
+    background: var(--cream); box-shadow: var(--shadow-md);
     padding: 8px var(--gutter) 24px;
     opacity: 0; visibility: hidden; transform: translateY(-6px);
     transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out), visibility 0s linear 140ms;

@@ -154,6 +154,7 @@ const en = {
   contact: {
     kicker: 'Contact',
     title: 'Ready for your escape?',
+    titleAccent: 'escape',
     quote: "Questions? We're here to help plan your perfect escape.",
     whatsapp: 'WhatsApp',
     form: 'Contact form',
@@ -531,6 +532,7 @@ const es: Dict = {
   contact: {
     kicker: 'Contacto',
     title: '¿Listo para tu escapada?',
+    titleAccent: 'escapada',
     quote: '¿Preguntas? Estamos aquí para ayudarte a planear tu escapada perfecta.',
     whatsapp: 'WhatsApp',
     form: 'Formulario',

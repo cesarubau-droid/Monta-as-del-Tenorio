@@ -31,9 +31,9 @@ const t = useT(lang);
 <style>
   .hero {
     position: relative; isolation: isolate; display: flex; align-items: flex-end; color: var(--cream); overflow: hidden; background: var(--olive);
-    /* Toda la pantalla menos el header y su borde */
-    min-height: calc(100vh - var(--header-h) - 1px);
-    min-height: calc(100svh - var(--header-h) - 1px);
+    /* Toda la pantalla menos el header */
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
   }
   .hero__media { position: absolute; inset: 0; z-index: -1; }
   .hero__media :global(picture), .hero__media :global(img) { display: block; width: 100%; height: 100%; }

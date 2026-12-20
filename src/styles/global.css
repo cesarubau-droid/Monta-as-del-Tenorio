@@ -1,7 +1,7 @@
 /* ==========================================================================
    Montañas del Tenorio — design tokens + base styles (mobile-first)
    Dirección de diseño: estilo editorial, como revista de viajes.
-   Paleta oficial: crema marfil (fondo), verde oliva (textos y botones) y dorado
+   Paleta oficial: crema marfil (fondo), verde oliva (títulos y botones) y dorado
    ocre (detalles). El dorado no se usa en textos: 3.1:1 sobre crema.
    ========================================================================== */
 
@@ -9,10 +9,13 @@
   --font-sans: 'Work Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
 
-  /* Marca: los tres colores oficiales. El resto de la interfaz sale de ellos. */
+  /* Marca: los tres colores oficiales, el carbón de los textos y dos verdes. El resto de la interfaz sale de ellos. */
   --cream: #fff7f1;
   --olive: #5a5b26;        /* 6.7:1 sobre crema */
   --gold: #b68423;
+  --ink: #33322b;          /* textos: 12.1:1 sobre crema */
+  --green: #5c8a3a;        /* palabra destacada en títulos grandes: 3.8:1 sobre crema */
+  --lime: #bfe35a;         /* solo rebajado, para fondos suaves */
   --olive-tint: color-mix(in srgb, var(--olive) 10%, var(--cream));
   --petrol: var(--olive);  /* alias que usa el panel /admin */
 
@@ -24,9 +27,9 @@
   --surface: var(--cream);
   --surface-2: var(--olive-tint);
   --card-bg: var(--cream);
-  --text: var(--olive);
-  --text-2: var(--olive);
-  --text-3: var(--olive);
+  --text: var(--ink);
+  --text-2: var(--ink);
+  --text-3: var(--ink);
   --border: color-mix(in srgb, var(--olive) 28%, transparent);
   --input-border: var(--olive);
   --input-bg: var(--cream);
@@ -104,7 +107,7 @@ p, h1, h2, h3, h4, li { overflow-wrap: break-word; }
 ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 
 /* ---------- Typography ---------- */
-h1, h2, h3, h4 { color: var(--text); text-wrap: balance; }
+h1, h2, h3, h4 { color: var(--olive); text-wrap: balance; }
 /* Editorial: titulares grandes en serifa fina */
 h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; font-optical-sizing: auto; }
 h1 { font-size: var(--fs-h1); line-height: 1.05; }
@@ -133,7 +136,7 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Focus ---------- */
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
-.hero :focus-visible, .page-hero :focus-visible, .band-olive :focus-visible { outline-color: var(--cream); }
+.hero :focus-visible, .page-hero :focus-visible { outline-color: var(--cream); }
 
 .skip-link {
   position: absolute; left: 1rem; top: -100px; z-index: 1000;
@@ -148,7 +151,17 @@ a:hover { text-decoration: underline; }
 /* ---------- Layout ---------- */
 .container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--space-section); }
-.section--surface { border-block: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+/* Fondos que aparecen y se desvanecen hacia el crema, sin líneas entre secciones */
+.section--surface {
+  --tone: color-mix(in srgb, var(--lime) 16%, var(--cream));
+  --fade: min(var(--space-section), 35%);
+  --tone-in: color-mix(in srgb, var(--tone) 18%, var(--cream));
+  --tone-out: color-mix(in srgb, var(--tone) 82%, var(--cream));
+  background: linear-gradient(
+    var(--cream), var(--tone-in) calc(var(--fade) * 0.3), var(--tone-out) calc(var(--fade) * 0.7), var(--tone) var(--fade),
+    var(--tone) calc(100% - var(--fade)), var(--tone-out) calc(100% - var(--fade) * 0.7), var(--tone-in) calc(100% - var(--fade) * 0.3), var(--cream)
+  );
+}
 .section-head { max-width: 860px; margin-bottom: var(--space-2xl); }
 .section-head--center { text-align: center; margin-inline: auto; }
 .section-head h2 + p { margin-top: var(--space-md); max-width: 62ch; }
@@ -195,7 +208,7 @@ a:hover { text-decoration: underline; }
    .btn, .btn--accent oliva → reservar y acciones principales (crema sobre fotos y fondos oliva)
    .btn--outline contorno   → acciones terciarias (ver más, abrir galería)
    .btn--ghost-light        → secundaria sobre fotos o fondos oliva */
-:is(.hero, .page-hero, .band-olive, .on-olive) .btn--accent { --btn-bg: var(--cream); --btn-fg: var(--olive); }
+:is(.hero, .page-hero, .on-olive) .btn--accent { --btn-bg: var(--cream); --btn-fg: var(--olive); }
 .btn--outline { --btn-bg: transparent; --btn-fg: var(--accent); border-color: currentColor; }
 .btn--outline:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .btn--ghost-light { --btn-bg: rgba(0, 0, 0, 0.2); --btn-fg: var(--cream); border-color: var(--cream); }
@@ -289,9 +302,6 @@ fieldset.field { border: 0; padding: 0; }
 .form-success .btn { margin-top: var(--space-md); }
 
 /* ---------- Bands ---------- */
-/* Banda oliva para secciones con tarjetas: las tarjetas siguen en crema */
-.band-olive { background: var(--olive); }
-.band-olive .section-head :is(h2, p) { color: var(--cream); }
 .page-hero { background: var(--olive); color: var(--cream); padding-block: clamp(3rem, 7vw, 5.5rem); }
 .page-hero :is(h1, p, li, a) { color: var(--cream); }
 .page-hero p { margin-top: var(--space-md); max-width: 680px; }

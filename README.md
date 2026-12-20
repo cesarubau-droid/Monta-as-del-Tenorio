@@ -38,8 +38,11 @@ Sin librerías de UI y sin dependencias en el navegador.
 | Color | HEX | Uso | Variable CSS |
 |---|---|---|---|
 | Crema marfil | `#FFF7F1` | Fondo de todo el sitio | `--cream` |
-| Verde oliva | `#5A5B26` | Textos, botones y bandas | `--olive` |
-| Dorado ocre | `#B68423` | Líneas, estrellas e íconos; nunca textos (contraste 3,1:1) | `--gold` |
+| Verde oliva | `#5A5B26` | Títulos, enlaces, botones y encabezados | `--olive` |
+| Carbón cálido | `#33322B` | Textos | `--ink` |
+| Dorado ocre | `#B68423` | Detalles, estrellas e íconos; nunca textos (contraste 3,1:1) | `--gold` |
+| Verde hoja | `#5C8A3A` | Una palabra en cursiva dentro de títulos grandes (contraste 3,8:1) | `--green` |
+| Verde lima | `#BFE35A` | Solo rebajado, para fondos suaves | `--lime` |
 
 - Se definen en `src/styles/global.css`. La única excepción es el rojo de los errores de formulario (`--error`).
 - El sitio tiene un solo modo (claro).
@@ -250,7 +253,7 @@ Nada de esto se inventó; el sitio muestra una alternativa neutral hasta que se 
 - **Foto de portada temporal** → `public/images/hero/hero-forest-river.*` es una imagen de referencia, no del lugar. Antes del lanzamiento, reemplazarla por una foto real (ver "Fotografías").
 - **Precios** de cabañas y tours → `priceUSD` en `src/data/offer.ts` (hoy: "Tarifa a consultar").
 - **Testimonios reales** → `testimonials` en `src/data/content.ts` (la sección aparece sola al agregarlos).
-- **ICT, Tripadvisor y calificaciones** de Booking/Airbnb → `trustBadges` en `src/data/content.ts` (`enabled: true`, `rating`).
+- **ICT y calificaciones** de Booking/Airbnb → `trustBadges` en `src/data/content.ts` (`enabled: true`, `rating`).
 - **Condiciones de cancelación/reembolso** y pago del saldo → `src/data/legal.ts` (`policy`).
 - **Historia de los fundadores** (textos más personales) → `about` en `src/i18n/ui.ts`.
 - Capacidad máxima por tour, edades mínimas, qué incluye cada tour → `src/data/offer.ts` y FAQ.

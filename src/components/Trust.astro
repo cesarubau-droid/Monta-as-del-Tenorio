@@ -40,7 +40,7 @@ const num = (n: number) => new Intl.NumberFormat(lang === 'es' ? 'es-CR' : 'en-U
 const monthYear = (d?: string) =>
   d ? new Intl.DateTimeFormat(lang === 'es' ? 'es-CR' : 'en-US', { month: 'long', year: 'numeric' }).format(new Date(`${d}-15`)) : '';
 ---
-<section class="section trust-sec band-olive" aria-labelledby="trust-title">
+<section class="section trust-sec" aria-labelledby="trust-title">
   <div class="container">
     <SectionHead title={t.trust.title} center id="trust-title" />
 
@@ -113,7 +113,6 @@ const monthYear = (d?: string) =>
 </section>
 
 <style>
-  /* Banda oliva: la prueba social tiene su propio momento en la página */
   .trust-sec :global(.section-head) { margin-bottom: var(--space-lg); }
 
   /* Fila compacta de datos */
@@ -131,16 +130,15 @@ const monthYear = (d?: string) =>
   /* Carrusel */
   .rv { margin-top: var(--space-2xl); }
   .rv__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-md); }
-  .rv__title { font-size: clamp(1.25rem, 2.2vw, 1.6rem); color: var(--cream); }
+  .rv__title { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
   .rv__controls { display: flex; gap: 6px; flex: none; }
   .rv__btn {
     display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
-    background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 50%;
+    background: var(--card-bg); color: var(--olive); border: 1px solid var(--border); border-radius: 50%;
     transition: background-color 200ms ease, color 200ms ease, transform 120ms var(--ease-out);
   }
   @media (hover: hover) { .rv__btn:hover { background: var(--olive-tint); } }
   .rv__btn:active { transform: scale(0.95); }
-  .rv__btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
   .rv__btn :global(.rv__play) { display: none; }
   .rv__btn[data-paused='true'] :global(.rv__play) { display: block; }
   .rv__btn[data-paused='true'] :global(.rv__pause) { display: none; }
@@ -159,22 +157,21 @@ const monthYear = (d?: string) =>
 
   .review {
     width: 100%; display: flex; flex-direction: column; gap: 12px; padding: var(--space-lg);
-    background: var(--card-bg); border: 1px solid transparent; border-radius: var(--radius-md);
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md);
   }
   .review__stars { display: inline-flex; gap: 2px; color: var(--gold); }
   /* Textos largos: 6 líneas y "Leer más"; así todas las tarjetas miden lo mismo */
   .review blockquote { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.55; color: var(--text); flex: 1; min-height: calc(6 * 1.55em); }
   .review blockquote p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
   .review.is-open blockquote p { display: block; -webkit-line-clamp: unset; line-clamp: none; }
-  .review :focus-visible { outline-color: var(--olive); }
   .review__more {
     align-self: flex-start; min-height: 44px; margin-top: -8px; padding: 0; background: none; border: 0; cursor: pointer;
-    font: inherit; font-size: var(--fs-sm); font-weight: 600; color: var(--text); text-decoration: underline;
+    font: inherit; font-size: var(--fs-sm); font-weight: 600; color: var(--olive); text-decoration: underline;
   }
   .review figcaption { font-size: var(--fs-sm); color: var(--text); display: grid; gap: 2px; }
   .review__meta { color: var(--text-2); }
 
-  .also { margin-top: var(--space-lg); text-align: center; font-size: var(--fs-sm); color: var(--cream); }
+  .also { margin-top: var(--space-lg); text-align: center; font-size: var(--fs-sm); }
   .also a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; color: inherit; }
 </style>
 
