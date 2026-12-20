@@ -44,7 +44,7 @@ No hay pruebas ni linter. La verificación mínima de cualquier cambio es que `n
 - La CSP del sitio usa hashes (`astro.config.mjs`). No agregues scripts externos ni inline sin avisar a Nee.
 - Accesibilidad WCAG AA: foco visible, teclado completo y respeto a `prefers-reduced-motion`.
 - Todas las URLs terminan en `/`.
-- Diseño editorial tipo revista de viajes (paleta "Río y volcán", petróleo `#0F3D45`). No copiar colores, textos ni marca de otros sitios.
+- Diseño editorial tipo revista de viajes (paleta oficial: crema `#FFF7F1`, oliva `#5A5B26` y dorado `#B68423`; sin otros colores salvo el rojo de los errores de formulario, sin modo oscuro y sin recolorear el logo). No copiar colores, textos ni marca de otros sitios.
 - No uses fotos con huéspedes identificables sin permiso.
 - Código limpio y mínimo. Sin comentarios decorativos ni explicaciones de más.
 

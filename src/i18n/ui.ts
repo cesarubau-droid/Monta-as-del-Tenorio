@@ -20,8 +20,6 @@ const en = {
     closeMenu: 'Close menu',
     language: 'Language',
     switchTo: 'Ver en español',
-    themeToggle: 'Toggle dark mode',
-    themeDark: 'Dark mode',
     themeLight: 'Light mode',
   },
   hero: {
@@ -399,8 +397,6 @@ const es: Dict = {
     closeMenu: 'Cerrar menú',
     language: 'Idioma',
     switchTo: 'View in English',
-    themeToggle: 'Cambiar modo oscuro',
-    themeDark: 'Modo oscuro',
     themeLight: 'Modo claro',
   },
   hero: {

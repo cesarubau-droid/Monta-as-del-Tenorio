@@ -1,52 +1,43 @@
 /* ==========================================================================
    Montañas del Tenorio — design tokens + base styles (mobile-first)
    Dirección de diseño: estilo editorial, como revista de viajes.
-   Paleta "Río y volcán": petróleo (agua profunda del río), celeste Río Celeste,
-   terracota volcánica y fondos crema/arena. Todos los pares de texto cumplen
-   WCAG AA (ver comentarios con la relación de contraste).
+   Paleta oficial: crema marfil (fondo), verde oliva (textos y botones) y dorado
+   ocre (detalles). El dorado no se usa en textos: 3.1:1 sobre crema.
    ========================================================================== */
 
 :root {
   --font-sans: 'Work Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
 
-  /* Brand — Río y volcán */
-  --petrol: #0f3d45;       /* 11.6:1 sobre crema */
-  --petrol-deep: #0a2a30;
-  --petrol-mid: #2a6b74;
-  --celeste: #6fd3d6;      /* fondo de botón principal; texto --petrol-deep 8.6:1 */
-  --celeste-soft: #8fe3e0; /* texto/acento sobre petróleo 8.0:1 */
-  --clay: #a8462a;         /* terracota: etiquetas 5.5:1 sobre crema */
+  /* Marca: los tres colores oficiales. El resto de la interfaz sale de ellos. */
+  --cream: #fff7f1;
+  --olive: #5a5b26;        /* 6.7:1 sobre crema */
+  --gold: #b68423;
+  --olive-tint: color-mix(in srgb, var(--olive) 10%, var(--cream));
+  --petrol: var(--olive);  /* alias que usa el panel /admin */
 
-  /* Aliases kept so existing components keep working */
-  --teal: var(--petrol-mid);
-  --teal-ink: var(--petrol);
-  --teal-deep: var(--petrol-deep);
+  --success: var(--olive);
+  --success-ink: var(--olive);
+  --error: #a32d2d;        /* única excepción a la paleta: errores de formulario */
 
-  /* Semantic: verde de bosque y rojo tierra, dentro de la paleta */
-  --success: #3d7a4f;      /* 5.1:1 sobre blanco */
-  --success-ink: #2f6440;  /* 7.0:1 sobre blanco */
-  --error: #a32d2d;
-
-  /* Surfaces (light) */
-  --bg: #faf7f1;          /* crema */
-  --surface: #ede4d4;     /* arena (secciones alternas); se distingue del crema */
-  --surface-2: #e7f1f0;   /* tinte celeste suave */
-  --card-bg: #ffffff;
-  --text: #1c2426;
-  --text-2: #4f585a;      /* 6.1:1 sobre arena */
-  --text-3: #626a6b;
-  --border: #e2d9c8;
-  --input-border: #857d70; /* 4.1:1 sobre blanco */
-  --input-bg: #ffffff;
-  --link: var(--petrol);
-  --accent: var(--petrol);
-  --kicker: var(--clay);
-  --error-bg: #fff5f5;
-  --error-text: #a32d2d;
-  --focus: var(--petrol-mid);
+  --bg: var(--cream);
+  --surface: var(--cream);
+  --surface-2: var(--olive-tint);
+  --card-bg: var(--cream);
+  --text: var(--olive);
+  --text-2: var(--olive);
+  --text-3: var(--olive);
+  --border: color-mix(in srgb, var(--olive) 28%, transparent);
+  --input-border: var(--olive);
+  --input-bg: var(--cream);
+  --link: var(--olive);
+  --accent: var(--olive);
+  --kicker: var(--gold);
+  --error-bg: var(--cream);
+  --error-text: var(--error);
+  --focus: var(--olive);
   --shadow-sm: none;
-  --shadow-md: 0 10px 30px rgba(15, 61, 69, 0.10);
+  --shadow-md: 0 10px 30px color-mix(in srgb, var(--olive) 14%, transparent);
 
   /* Spacing (8px grid) */
   --space-xs: 0.5rem;
@@ -61,7 +52,7 @@
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-pill: 999px;
-  --header-h: 64px;
+  --header-h: 76px;
   --container: 1200px;
   --gutter: 1rem;
 
@@ -84,39 +75,7 @@
 }
 
 @media (min-width: 640px) {
-  :root { --fs-h3: 1.625rem; --gutter: 1.5rem; }
-}
-
-/* Dark theme: explicit toggle, or system preference when no choice stored */
-:root[data-theme='dark'] {
-  --bg: #0b1e22;
-  --surface: #10282d;
-  --surface-2: #133238;
-  --card-bg: #10282d;
-  --text: #ece8e0;
-  --text-2: #b9c2c1;
-  --text-3: #9aa5a4;
-  --border: #24444a;
-  --input-bg: #0f252a;
-  --input-border: #5d7f85;
-  --link: var(--celeste-soft);
-  --accent: var(--celeste-soft);
-  --kicker: var(--celeste-soft);
-  --error-bg: #3a1f1f;
-  --error-text: #ff9a9a;
-  --focus: var(--celeste-soft);
-  --success-ink: #8fd3a0;
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #0b1e22; --surface: #10282d; --surface-2: #133238; --card-bg: #10282d; --text: #ece8e0; --text-2: #b9c2c1;
-    --text-3: #9aa5a4; --border: #24444a; --input-bg: #0f252a; --input-border: #5d7f85; --link: var(--celeste-soft); --accent: var(--celeste-soft);
-    --kicker: var(--celeste-soft); --error-bg: #3a1f1f; --error-text: #ff9a9a; --focus: var(--celeste-soft); --success-ink: #8fd3a0;
-    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
-    color-scheme: dark;
-  }
+  :root { --fs-h3: 1.625rem; --gutter: 1.5rem; --header-h: 92px; }
 }
 
 /* ---------- Reset ---------- */
@@ -124,8 +83,8 @@
 * { margin: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
 /* Barra de desplazamiento visible pero fina, en los colores de la marca */
-html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--petrol-mid) 70%, transparent) var(--bg); }
-::selection { background: color-mix(in srgb, var(--celeste) 55%, transparent); color: var(--text); }
+html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--olive) 70%, transparent) var(--bg); }
+::selection { background: color-mix(in srgb, var(--gold) 30%, transparent); color: var(--text); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   font-family: var(--font-sans);
@@ -161,7 +120,7 @@ h4 { font-size: var(--fs-h4); font-weight: 600; line-height: 1.35; }
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--kicker);
+  color: var(--olive);
   margin-bottom: var(--space-sm);
 }
 
@@ -174,11 +133,11 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Focus ---------- */
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
-.on-dark :focus-visible, .hero :focus-visible, .band-green :focus-visible, .site-header :focus-visible, .site-footer :focus-visible { outline-color: #ffffff; }
+.hero :focus-visible, .page-hero :focus-visible, .band-olive :focus-visible { outline-color: var(--cream); }
 
 .skip-link {
   position: absolute; left: 1rem; top: -100px; z-index: 1000;
-  background: var(--teal-ink); color: #fff; padding: 12px 20px; border-radius: var(--radius-md); font-weight: 600;
+  background: var(--olive); color: var(--cream); padding: 12px 20px; border-radius: var(--radius-md); font-weight: 600;
 }
 .skip-link:focus { top: 1rem; }
 .sr-only {
@@ -189,7 +148,7 @@ a:hover { text-decoration: underline; }
 /* ---------- Layout ---------- */
 .container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--space-section); }
-.section--surface { background: var(--surface); }
+.section--surface { border-block: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
 .section-head { max-width: 860px; margin-bottom: var(--space-2xl); }
 .section-head--center { text-align: center; margin-inline: auto; }
 .section-head h2 + p { margin-top: var(--space-md); max-width: 62ch; }
@@ -216,8 +175,8 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Buttons ---------- */
 .btn {
-  --btn-bg: var(--teal-ink);
-  --btn-fg: #fff;
+  --btn-bg: var(--olive);
+  --btn-fg: var(--cream);
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 48px; padding: 12px 26px;
   font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-align: center;
@@ -226,23 +185,21 @@ a:hover { text-decoration: underline; }
   text-decoration: none; cursor: pointer;
   transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms var(--ease), box-shadow 200ms ease;
 }
-.btn:hover { text-decoration: none; background: color-mix(in srgb, var(--btn-bg) 88%, #000); }
-.btn:active { transform: scale(0.97); border-color: color-mix(in srgb, var(--btn-bg) 70%, #000); }
+.btn:hover { text-decoration: none; background: color-mix(in srgb, var(--btn-bg) 88%, var(--btn-fg)); }
+.btn:active { transform: scale(0.97); border-color: color-mix(in srgb, var(--btn-bg) 70%, var(--btn-fg)); }
 .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 60%, transparent); outline-offset: 2px; }
-.btn[disabled], .btn[aria-disabled='true'] { background: #cccccc; color: #595959; cursor: not-allowed; }
+.btn[disabled], .btn[aria-disabled='true'] { background: color-mix(in srgb, var(--olive) 18%, var(--cream)); color: var(--olive); cursor: not-allowed; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn--lg { padding: 16px 30px; font-size: 1rem; min-height: 52px; }
 /* Jerarquía de botones (una sola en todo el sitio):
-   .btn--accent  celeste  → solo la acción de reservar
-   .btn          petróleo → acciones secundarias (WhatsApp, enviar formulario)
-   .btn--outline contorno → acciones terciarias (ver más, abrir galería)
-   .btn--ghost-light      → secundaria sobre fotos o fondos oscuros */
-.btn--accent { --btn-bg: var(--celeste); --btn-fg: var(--petrol-deep); }
-.btn--accent:hover { background: var(--celeste-soft); }
+   .btn, .btn--accent oliva → reservar y acciones principales (crema sobre fotos y fondos oliva)
+   .btn--outline contorno   → acciones terciarias (ver más, abrir galería)
+   .btn--ghost-light        → secundaria sobre fotos o fondos oliva */
+:is(.hero, .page-hero, .band-olive, .on-olive) .btn--accent { --btn-bg: var(--cream); --btn-fg: var(--olive); }
 .btn--outline { --btn-bg: transparent; --btn-fg: var(--accent); border-color: currentColor; }
 .btn--outline:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
-.btn--ghost-light { --btn-bg: rgba(0, 0, 0, 0.2); --btn-fg: #fff; border-color: rgba(255, 255, 255, 0.85); }
-.btn--ghost-light:hover { background: rgba(255, 255, 255, 0.12); }
+.btn--ghost-light { --btn-bg: rgba(0, 0, 0, 0.2); --btn-fg: var(--cream); border-color: var(--cream); }
+.btn--ghost-light:hover { background: color-mix(in srgb, var(--cream) 14%, transparent); }
 .btn--block { width: 100%; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) { .btn:hover:not(:active) { transform: translateY(-1px); } }
 
@@ -291,7 +248,7 @@ a:hover { text-decoration: underline; }
   position: absolute; top: 8px; left: 8px; z-index: 1;
   font-size: var(--fs-label); font-weight: 600; line-height: 1.4;
   padding: 2px 8px; border-radius: var(--radius-pill);
-  background: rgba(0, 0, 0, 0.62); color: #fff; pointer-events: none;
+  background: var(--cream); color: var(--olive); pointer-events: none;
 }
 
 /* ---------- Forms ---------- */
@@ -312,7 +269,7 @@ a:hover { text-decoration: underline; }
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 .field textarea { min-height: 120px; resize: vertical; }
-.field :is(input, select, textarea):focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+.field :is(input, select, textarea):focus { outline: none; border-color: var(--olive); box-shadow: 0 0 0 1px var(--olive); }
 .field :is(input, select, textarea):focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 60%, transparent); outline-offset: 1px; }
 .field [aria-invalid='true'] { border: 2px solid var(--error); background: var(--error-bg); }
 .field .hint { font-size: var(--fs-sm); color: var(--text-2); margin-top: 4px; }
@@ -320,37 +277,24 @@ a:hover { text-decoration: underline; }
 .field .error:empty { display: none; }
 fieldset.field { border: 0; padding: 0; }
 .check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 6px 0; cursor: pointer; font-size: var(--fs-body); }
-.check input { width: 22px; height: 22px; min-height: 0; margin-top: 3px; flex: none; accent-color: var(--teal-ink); }
+.check input { width: 22px; height: 22px; min-height: 0; margin-top: 3px; flex: none; accent-color: var(--olive); }
 .checks { display: grid; gap: 4px; }
 @media (min-width: 640px) { .checks--3 { grid-template-columns: repeat(3, 1fr); } }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-status { border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); }
 .form-status:empty { display: none; }
 .form-status--error { background: var(--error-bg); color: var(--error-text); border: 1px solid var(--error); }
-.form-success { background: var(--surface-2); border: 1px solid var(--teal); border-radius: var(--radius-md); padding: var(--space-lg); }
+.form-success { background: var(--surface-2); border: 1px solid var(--olive); border-radius: var(--radius-md); padding: var(--space-lg); }
 .form-success h3 { color: var(--success-ink); margin-bottom: var(--space-xs); }
 .form-success .btn { margin-top: var(--space-md); }
 
 /* ---------- Bands ---------- */
-.band-green { background: var(--petrol); color: #fff; }
-.band-green :is(h2, h3, p) { color: #fff; }
-.band-green .kicker, .on-dark .kicker { color: var(--celeste-soft); }
-.band-green a:not(.btn) { color: #fff; text-decoration: underline; }
-:root[data-theme='dark'] .band-green { background: var(--petrol-deep); }
-/* Banda petróleo para secciones con tarjetas (Tours en la portada): las tarjetas siguen claras */
-.band-petrol { background: var(--petrol); }
-.band-petrol .section-head :is(h2, p) { color: #fff; }
-.band-petrol .section-head .lead { color: #e3ecec; } /* 10.2:1 sobre petróleo */
-.band-petrol .section-head .kicker { color: var(--celeste-soft); }
-.band-petrol .card { border-color: transparent; }
-.band-petrol .section-head :focus-visible { outline-color: #fff; }
-:root[data-theme='dark'] .band-petrol { background: var(--petrol-deep); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .band-petrol { background: var(--petrol-deep); } }
-.page-hero { background: var(--petrol); color: #fff; padding-block: clamp(3rem, 7vw, 5.5rem); }
-.page-hero :is(h1, p, li, a) { color: #fff; }
-.page-hero .kicker { color: var(--celeste-soft); }
-.page-hero p { margin-top: var(--space-md); max-width: 680px; color: #e3ecec; }
-.page-hero :focus-visible { outline-color: #fff; }
+/* Banda oliva para secciones con tarjetas: las tarjetas siguen en crema */
+.band-olive { background: var(--olive); }
+.band-olive .section-head :is(h2, p) { color: var(--cream); }
+.page-hero { background: var(--olive); color: var(--cream); padding-block: clamp(3rem, 7vw, 5.5rem); }
+.page-hero :is(h1, p, li, a) { color: var(--cream); }
+.page-hero p { margin-top: var(--space-md); max-width: 680px; }
 
 .icon { width: 24px; height: 24px; flex: none; }
 .icon-circle {

@@ -66,7 +66,7 @@ const structured = page === 'home' ? [business, ...jsonLd] : jsonLd;
 const ga4 = site.ga4Id;
 ---
 <!doctype html>
-<html lang={lang === 'es' ? 'es' : 'en'} data-theme="light">
+<html lang={lang === 'es' ? 'es' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -76,8 +76,7 @@ const ga4 = site.ga4Id;
     {!noindex && <link rel="alternate" hreflang="en" href={enHref} />}
     {!noindex && <link rel="alternate" hreflang="es" href={esHref} />}
     {!noindex && <link rel="alternate" hreflang="x-default" href={enHref} />}
-    <meta name="theme-color" content="#0F3D45" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B1E22" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFF7F1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -94,14 +93,7 @@ const ga4 = site.ga4Id;
     <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CR'} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script is:inline>
-      (function () {
-        var d = document.documentElement, s = null;
-        try { s = localStorage.getItem('theme'); } catch (e) {}
-        d.dataset.theme = s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        d.classList.add('js');
-      })();
-    </script>
+    <script is:inline>document.documentElement.classList.add('js');</script>
     {structured.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>

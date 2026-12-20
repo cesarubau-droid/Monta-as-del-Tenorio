@@ -30,11 +30,10 @@ const t = useT(lang);
 
 <style>
   .hero {
-    position: relative; isolation: isolate; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--petrol);
-    /* Toda la pantalla, contando el espacio del header que queda encima */
-    margin-top: calc(-1 * var(--header-h) - 1px); /* + borde del header */
-    min-height: 100vh;
-    min-height: 100svh;
+    position: relative; isolation: isolate; display: flex; align-items: flex-end; color: var(--cream); overflow: hidden; background: var(--olive);
+    /* Toda la pantalla menos el header y su borde */
+    min-height: calc(100vh - var(--header-h) - 1px);
+    min-height: calc(100svh - var(--header-h) - 1px);
   }
   .hero__media { position: absolute; inset: 0; z-index: -1; }
   .hero__media :global(picture), .hero__media :global(img) { display: block; width: 100%; height: 100%; }
@@ -43,17 +42,16 @@ const t = useT(lang);
   @media (prefers-reduced-motion: no-preference) {
     .hero__media :global(img) { animation: hero-settle 1400ms var(--ease-out) both; }
   }
-  /* Overlay: arriba oscurece para el header, abajo para que el texto blanco cumpla AA */
+  /* Oscurece la parte baja para que el texto crema cumpla AA */
   .hero__media::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0) 26%),
       linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.78) 100%),
       linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 65%);
   }
-  .hero__content { width: 100%; padding-block: calc(var(--header-h) + var(--space-2xl)) var(--space-3xl); }
-  .hero h1 { color: #fff; max-width: 19ch; font-size: clamp(2.4rem, 5.2vw, 4.25rem); line-height: 1.04; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35); }
-  .hero__subtitle { font-size: var(--fs-lg); line-height: 1.6; max-width: 52ch; margin-top: var(--space-md); color: #f1f1f1; }
+  .hero__content { width: 100%; padding-block: var(--space-2xl) var(--space-3xl); }
+  .hero h1 { color: var(--cream); max-width: 19ch; font-size: clamp(2.4rem, 5.2vw, 4.25rem); line-height: 1.04; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35); }
+  .hero__subtitle { font-size: var(--fs-lg); line-height: 1.6; max-width: 52ch; margin-top: var(--space-md); }
   .hero__ctas { margin-top: var(--space-lg); flex-direction: column; }
   .hero__ctas .btn { width: 100%; }
   @media (min-width: 640px) { .hero__ctas { flex-direction: row; } .hero__ctas .btn { width: auto; } }

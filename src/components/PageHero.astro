@@ -7,7 +7,7 @@ interface Props {
   title: string;
   lead?: string;
   crumbs?: { label: string; href?: string }[];
-  /** Background photo instead of the plain petrol color (see styles below). */
+  /** Background photo instead of the plain olive color (see styles below). */
   photo?: 'cabins' | 'tours' | 'gallery' | 'contact';
 }
 const { lang, title, lead, crumbs = [], photo } = Astro.props;
@@ -30,11 +30,11 @@ const trail = [{ label: t.nav.home, href: url(lang, 'home') }, ...crumbs];
 </section>
 
 <style>
-  /* Photo heroes: the image sits under a dark petrol layer so the white text keeps its contrast */
+  /* Photo heroes: the image sits under a dark layer so the cream text keeps its contrast */
   .page-hero--photo { position: relative; isolation: isolate; padding-block: clamp(4rem, 10vw, 8rem); }
   .page-hero--photo::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(90deg, rgba(10, 42, 48, 0.82) 0%, rgba(10, 42, 48, 0.55) 55%, rgba(10, 42, 48, 0.3) 100%),
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0.25) 100%),
       var(--page-hero-photo) center 55% / cover no-repeat;
   }
   .page-hero--photo :global(:is(h1, p, li, a, span)) { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35); }

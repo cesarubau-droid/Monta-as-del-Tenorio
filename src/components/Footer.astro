@@ -10,10 +10,10 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer on-dark">
+<footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      <Logo inverse />
+      <Logo size="lg" />
       <p>{t.footer.tagline}</p>
       <p class="site-footer__region">{site.region[lang]}</p>
       <SocialLinks lang={lang} />
@@ -49,19 +49,18 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 <style>
-  .site-footer { background: var(--petrol-deep); color: #d3e0e0; padding-block: var(--space-3xl) var(--space-xl); }
-  .site-footer a { color: #ffffff; }
+  .site-footer { border-top: 1px solid var(--gold); padding-block: var(--space-3xl) var(--space-xl); }
   .site-footer__grid { display: grid; gap: var(--space-xl); }
   @media (min-width: 640px) { .site-footer__grid { grid-template-columns: 2fr 1fr 1fr; } }
   .site-footer__brand p { margin-top: var(--space-sm); max-width: 36ch; }
   .site-footer__region { font-size: var(--fs-sm); }
   .site-footer__brand :global(.social) { margin-top: var(--space-md); }
-  .site-footer__title { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--celeste-soft); margin-bottom: 8px; }
+  .site-footer__title { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--olive); margin-bottom: 8px; }
   .site-footer ul { list-style: none; padding: 0; }
   .site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .site-footer__bottom {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);
-    margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid rgba(255, 255, 255, 0.18);
+    margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--border);
     font-size: var(--fs-sm);
   }
   .site-footer__legal { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); }

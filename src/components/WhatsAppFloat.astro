@@ -30,10 +30,10 @@ const href = whatsappUrl(t.whatsappGreeting);
   .wa-float {
     position: fixed; right: 16px; bottom: 16px; z-index: 90;
     display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
-    background: var(--teal-ink); color: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    background: var(--olive); color: var(--cream); border: 1px solid var(--cream); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     transition: transform 200ms var(--ease), background-color 200ms ease;
   }
-  .wa-float:hover { background: var(--teal-deep); }
+  .wa-float:hover { background: color-mix(in srgb, var(--olive) 88%, var(--cream)); }
   @media (prefers-reduced-motion: no-preference) { .wa-float:hover { transform: scale(1.06); } }
   /* Móvil: más compacto para tapar menos contenido */
   @media (max-width: 639px) { .wa-float { width: 52px; height: 52px; right: 14px; bottom: 14px; } }

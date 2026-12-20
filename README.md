@@ -24,7 +24,7 @@ Sin librerías de UI y sin dependencias en el navegador.
 
 | Uso | Tipografía | Variable CSS |
 |---|---|---|
-| Títulos (h1–h3), logo y precios | **Fraunces** (variable, con tamaño óptico; normal e itálica) | `--font-serif` |
+| Títulos (h1–h3) y precios | **Fraunces** (variable, con tamaño óptico; normal e itálica) | `--font-serif` |
 | Texto, botones, formularios y etiquetas | **Work Sans** (400, 500, 600 y 700) | `--font-sans` |
 
 - Se definen en `src/styles/global.css` y se importan en `src/layouts/Base.astro`.
@@ -32,6 +32,18 @@ Sin librerías de UI y sin dependencias en el navegador.
 - Ambas tienen licencia SIL Open Font License (uso comercial permitido) e incluyen ñ y tildes.
 - Si una fuente no carga, se usan Georgia (títulos) y las fuentes del sistema (texto).
 - Para cambiar de tipografía basta con sustituir los imports de `Base.astro` y los valores de `--font-serif` y `--font-sans`.
+
+## Colores
+
+| Color | HEX | Uso | Variable CSS |
+|---|---|---|---|
+| Crema marfil | `#FFF7F1` | Fondo de todo el sitio | `--cream` |
+| Verde oliva | `#5A5B26` | Textos, botones y bandas | `--olive` |
+| Dorado ocre | `#B68423` | Líneas, estrellas e íconos; nunca textos (contraste 3,1:1) | `--gold` |
+
+- Se definen en `src/styles/global.css`. La única excepción es el rojo de los errores de formulario (`--error`).
+- El sitio tiene un solo modo (claro).
+- El logo (`public/brand/logo.webp`) y el ícono de la pestaña (`public/favicon.svg`) salen del logo original sin recolorear.
 
 ## Requisitos
 
@@ -211,7 +223,7 @@ Cada imagen tiene un **id** en [`src/data/media.ts`](src/data/media.ts), que tam
    (o reemplaza la llamada `ph(...)` por un objeto así). `alt` descriptivo, menos de 125 caracteres.
 4. Commit (incluye los `.jpg`/`.webp` nuevos de `public/images/`) → push → Vercel despliega solo. Los `.svg` provisionales se generan en cada build y no se versionan, así que no hace falta borrarlos.
 
-La nota "Imagen provisional" del hero y de la galería desaparece automáticamente cuando ninguna imagen de esa sección es provisional. El logo también es provisional: reemplázalo en `src/components/Logo.astro` y `public/favicon.svg`.
+La nota "Imagen provisional" del hero y de la galería desaparece automáticamente cuando ninguna imagen de esa sección es provisional. El logo es una imagen de 955 px: si llega en SVG, reemplázalo en `src/components/Logo.astro`.
 
 ## GitHub y Vercel
 
