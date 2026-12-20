@@ -62,10 +62,21 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   </div>
 </section>
 
-<Divider />
-
 <!-- Reviews: social proof while the visitor is deciding -->
 <Trust lang={lang} />
+
+<Divider kind="colibries" />
+
+<!-- Gallery -->
+<section class="section" aria-labelledby="gallery-title">
+  <div class="container">
+    <SectionHead title={t.gallery.title} lead={t.gallery.lead} center id="gallery-title" />
+    <GalleryTabs lang={lang} idPrefix="home-gal" />
+    <div class="section-foot"><a class="btn btn--outline" href={url(lang, 'gallery')}>{t.gallery.seeAll}</a></div>
+  </div>
+</section>
+
+<Divider />
 
 <!-- About / story, with sustainability folded in -->
 <section class="section section--surface" aria-labelledby="about-title">
@@ -93,17 +104,6 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   </div>
 </section>
 
-<Divider />
-
-<!-- Gallery -->
-<section class="section" aria-labelledby="gallery-title">
-  <div class="container">
-    <SectionHead title={t.gallery.title} lead={t.gallery.lead} center id="gallery-title" />
-    <GalleryTabs lang={lang} idPrefix="home-gal" />
-    <div class="section-foot"><a class="btn btn--outline" href={url(lang, 'gallery')}>{t.gallery.seeAll}</a></div>
-  </div>
-</section>
-
 <!-- FAQ: a compact bar the visitor opens only if they want to -->
 <section class="faq-bar section--surface" aria-labelledby="faq-title">
   <div class="container">
@@ -123,7 +123,7 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   </div>
 </section>
 
-<Divider />
+<Divider kind="mariposas" />
 
 <ContactCta lang={lang} />
 

@@ -64,7 +64,7 @@ const en = {
   },
   cabins: {
     kicker: 'Stay',
-    title: 'Cabins in the forest of Río Celeste',
+    title: 'Cabins in a tropical rainforest',
     lead: 'Designed for comfort and nature. Cook, relax, and watch the forest come alive.',
     capacity: 'Up to {n} guests',
     priceLabel: 'Rate',
@@ -87,7 +87,7 @@ const en = {
   },
   tours: {
     kicker: 'Experiences',
-    title: 'Tours near Tenorio Volcano',
+    title: 'Tours near Río Celeste',
     lead: 'Tubing, chocolate, night walks. Real experiences, real stories, real adventure.',
     duration: 'Duration',
     hours: '{n} h',
@@ -442,7 +442,7 @@ const es: Dict = {
   },
   cabins: {
     kicker: 'Hospedaje',
-    title: 'Cabañas en el bosque de Río Celeste',
+    title: 'Cabañas en un bosque tropical',
     lead: 'Pensadas para la comodidad y la naturaleza. Cocina, descansa y mira cómo el bosque cobra vida.',
     capacity: 'Hasta {n} personas',
     priceLabel: 'Tarifa',
@@ -465,7 +465,7 @@ const es: Dict = {
   },
   tours: {
     kicker: 'Experiencias',
-    title: 'Tours cerca del Volcán Tenorio',
+    title: 'Tours cerca de Río Celeste',
     lead: 'Tubing, chocolate, caminatas nocturnas. Experiencias reales, historias reales, aventura real.',
     duration: 'Duración',
     hours: '{n} h',

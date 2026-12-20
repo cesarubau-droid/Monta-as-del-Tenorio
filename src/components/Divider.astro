@@ -1,5 +1,10 @@
+---
+const sizes = { perezosos: 210, colibries: 242, mariposas: 193 } as const;
+interface Props { kind?: keyof typeof sizes }
+const { kind = 'perezosos' } = Astro.props;
+---
 <div class="divider reveal" aria-hidden="true">
-  <img src="/brand/separador.webp" alt="" width="1360" height="210" loading="lazy" decoding="async" />
+  <img src={`/brand/separador-${kind}.webp`} alt="" width="1360" height={sizes[kind]} loading="lazy" decoding="async" />
 </div>
 <style>
   .divider { position: relative; z-index: 1; display: flex; justify-content: center; padding-inline: var(--gutter); margin-block: calc(var(--space-section) * -0.5); pointer-events: none; }
