@@ -1,5 +1,5 @@
 ---
-const sizes = { perezosos: 210, colibries: 242, mariposas: 193 } as const;
+const sizes = { perezosos: 210, colibries: 255, mariposas: 197, ranas: 240 } as const;
 interface Props { kind?: keyof typeof sizes }
 const { kind = 'perezosos' } = Astro.props;
 ---
