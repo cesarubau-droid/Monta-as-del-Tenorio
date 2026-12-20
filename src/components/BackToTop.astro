@@ -20,8 +20,8 @@ const t = useT(lang);
   .to-top {
     position: fixed; right: 20px; bottom: 84px; z-index: 89;
     display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 50%;
-    background: var(--petrol); color: var(--celeste-soft); cursor: pointer;
+    border: 1px solid var(--cream); border-radius: 50%;
+    background: var(--olive); color: var(--cream); cursor: pointer;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     /* Oculto por defecto: no se ve ni recibe foco hasta que aparece */
     opacity: 0; visibility: hidden; transform: translateY(12px);
@@ -31,12 +31,10 @@ const t = useT(lang);
     opacity: 1; visibility: visible; transform: none;
     transition: opacity 200ms ease, transform 200ms var(--ease), visibility 0s, background-color 200ms ease;
   }
-  .to-top:hover { background: var(--petrol-mid); color: #fff; }
-  .to-top:focus-visible { outline: 3px solid var(--celeste); outline-offset: 3px; }
+  .to-top:hover { background: color-mix(in srgb, var(--olive) 88%, var(--cream)); }
   /* Móvil: más pequeño y centrado sobre el botón de WhatsApp (52px) */
   @media (max-width: 639px) { .to-top { width: 40px; height: 40px; right: 20px; bottom: 76px; } }
   @media (min-width: 1024px) { .to-top { right: 28px; bottom: 92px; } }
-  :global(:root[data-theme='dark']) .to-top { background: var(--petrol-mid); color: #fff; }
 </style>
 
 <script>

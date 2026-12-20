@@ -10,12 +10,13 @@ interface Props { lang: Lang; showLocation?: boolean }
 const { lang, showLocation = true } = Astro.props;
 const t = useT(lang);
 const wa = whatsappUrl(t.whatsappGreeting);
+const [before, after] = t.contact.title.split(t.contact.titleAccent);
 const formHref = `${url(lang, 'contact')}#contact-form`;
 ---
-<section class="section cta" aria-labelledby="cta-title">
+<section class="section" aria-labelledby="cta-title">
   <div class="container">
     <div class="cta__box">
-      <h2 id="cta-title">{t.contact.title}</h2>
+      <h2 id="cta-title">{before}<em>{t.contact.titleAccent}</em>{after}</h2>
       <p class="lead cta__quote">{t.contact.quote}</p>
       <div class="cta__buttons">
         <a class="btn btn--lg btn--accent" href={url(lang, 'reserve')} data-track="reservation_start" data-track-location="contact_section">
@@ -49,6 +50,7 @@ const formHref = `${url(lang, 'contact')}#contact-form`;
 <style>
   .cta__box { text-align: center; }
   .cta__box h2 { font-size: var(--fs-display); line-height: 1; }
+  .cta__box em { color: var(--green); }
   .cta__quote { margin: var(--space-md) auto 0; max-width: 52ch; }
   .cta__buttons { display: grid; gap: var(--space-sm); margin-top: var(--space-xl); }
   @media (min-width: 640px) { .cta__buttons { display: flex; justify-content: center; flex-wrap: wrap; } }

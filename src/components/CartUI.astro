@@ -70,7 +70,7 @@ const config = {
   </form>
 </dialog>
 
-<div class="cart-toast" data-cart-toast role="status" hidden>
+<div class="cart-toast on-olive" data-cart-toast role="status" hidden>
   <span data-cart-toast-text></span>
   <a class="btn btn--accent" href={url(lang, 'reserve')}>{t.cart.viewCart}</a>
   <button type="button" class="cart-toast__x" data-cart-toast-close aria-label={t.cart.close}><Icon name="close" size={18} /></button>
@@ -87,12 +87,13 @@ const config = {
     border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card-bg); color: var(--text);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   }
-  .cdlg::backdrop { background: rgba(10, 42, 48, 0.55); }
+  .cdlg::backdrop { background: color-mix(in srgb, var(--olive) 55%, transparent); }
   .cdlg__form { display: grid; gap: var(--space-md); padding: var(--space-lg); }
   .cdlg__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
   .cdlg__title { font-size: var(--fs-h3); }
   .cdlg__x, .cart-toast__x { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
-  .cdlg__x:hover, .cart-toast__x:hover { background: var(--surface); }
+  .cdlg__x { color: var(--olive); }
+  .cdlg__x:hover { background: var(--olive-tint); }
   .cdlg__hint { font-size: var(--fs-sm); color: var(--text-2); min-height: 1.5em; }
   .cdlg__slots { display: grid; gap: 8px; }
   /* Slot options are created by scripts/cart.ts, so they need :global */
@@ -102,7 +103,7 @@ const config = {
   }
   .cdlg__slots :global(.cdlg__slot:has(input:checked)) { border-color: var(--accent); background: var(--surface-2); }
   .cdlg__slots :global(.cdlg__slot:has(input:disabled)) { opacity: 0.55; cursor: not-allowed; }
-  .cdlg__slots :global(.cdlg__slot input) { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--teal-ink); }
+  .cdlg__slots :global(.cdlg__slot input) { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--olive); }
   .cdlg__slots :global(.cdlg__slot-name) { font-weight: 600; }
   .cdlg__slots :global(.cdlg__slot-left) { margin-left: auto; font-size: var(--fs-sm); color: var(--text-2); }
   .cdlg__price { font-family: var(--font-serif); font-size: 1.35rem; }
@@ -113,7 +114,7 @@ const config = {
   /* Calendar (markup built by scripts/cart.ts) */
   .cal :global(.cal__head) { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .cal :global(.cal__month) { font-weight: 600; }
-  .cal :global(.cal__nav) { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: none; color: inherit; font-size: 1.4rem; cursor: pointer; }
+  .cal :global(.cal__nav) { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--olive); font-size: 1.4rem; cursor: pointer; }
   .cal :global(.cal__nav:disabled) { opacity: 0.35; cursor: not-allowed; }
   .cal :global(.cal__grid) { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
   .cal :global(.cal__wd) { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); padding: 4px 0; text-transform: uppercase; }
@@ -125,17 +126,17 @@ const config = {
   .cal :global(.cal__day:disabled) { color: var(--text-3); opacity: 0.45; cursor: not-allowed; }
   .cal :global(.cal__day.is-busy) { text-decoration: line-through; }
   .cal :global(.cal__day.in-range) { background: var(--surface-2); border-radius: 0; }
-  .cal :global(.cal__day.is-start), .cal :global(.cal__day.is-end) { background: var(--petrol); color: #fff; font-weight: 700; opacity: 1; }
-  :global(:root[data-theme='dark']) .cal :global(.cal__day.is-start), :global(:root[data-theme='dark']) .cal :global(.cal__day.is-end) { background: var(--celeste); color: var(--petrol-deep); }
+  .cal :global(.cal__day.is-start), .cal :global(.cal__day.is-end) { background: var(--olive); color: var(--cream); font-weight: 700; opacity: 1; }
 
   .cart-toast {
     position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 96; max-width: 460px;
     display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
-    background: var(--petrol); color: #fff; border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background: var(--olive); color: var(--cream); border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   }
   .cart-toast[hidden] { display: none; }
   .cart-toast span { flex: 1 1 180px; }
-  .cart-toast__x { margin: 0; color: #fff; }
-  .cart-toast__x:hover { background: rgba(255, 255, 255, 0.12); }
+  .cart-toast__x { margin: 0; }
+  .cart-toast__x:hover { background: color-mix(in srgb, var(--cream) 14%, transparent); }
+  .cart-toast :focus-visible { outline-color: var(--cream); }
   @media (min-width: 1024px) { .cart-toast { left: auto; right: 28px; bottom: 28px; } }
 </style>

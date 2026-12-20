@@ -24,12 +24,13 @@ const t = useT(lang);
   .consent {
     position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 95;
     display: grid; gap: var(--space-sm); max-width: 560px; padding: var(--space-md);
-    background: var(--petrol); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--olive); color: var(--cream); border: 1px solid var(--cream);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   }
   .consent[hidden] { display: none; }
   .consent p { margin: 0; }
-  .consent .text-link { color: var(--celeste-soft); }
+  .consent .text-link { color: inherit; }
+  .consent :focus-visible { outline-color: var(--cream); }
   .consent__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
   .consent__actions .btn { flex: 1 1 140px; }
   @media (min-width: 1024px) { .consent { left: 28px; right: auto; bottom: 28px; } }

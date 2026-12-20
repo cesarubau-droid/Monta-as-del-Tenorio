@@ -9,6 +9,7 @@ import GalleryTabs from '../components/GalleryTabs.astro';
 import Trust from '../components/Trust.astro';
 import FaqList from '../components/FaqList.astro';
 import ContactCta from '../components/ContactCta.astro';
+import Divider from '../components/Divider.astro';
 import { cabins, tours } from '../data/offer';
 import { faqs, sustainability } from '../data/content';
 import { useT } from '../i18n/ui';
@@ -49,6 +50,8 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   </div>
 </section>
 
+<Divider />
+
 <!-- Tours -->
 <section class="section section--surface" id="tours" aria-labelledby="tours-title">
   <div class="container">
@@ -61,6 +64,19 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
 
 <!-- Reviews: social proof while the visitor is deciding -->
 <Trust lang={lang} />
+
+<Divider kind="colibries" />
+
+<!-- Gallery -->
+<section class="section" aria-labelledby="gallery-title">
+  <div class="container">
+    <SectionHead title={t.gallery.title} lead={t.gallery.lead} center id="gallery-title" />
+    <GalleryTabs lang={lang} idPrefix="home-gal" />
+    <div class="section-foot"><a class="btn btn--outline" href={url(lang, 'gallery')}>{t.gallery.seeAll}</a></div>
+  </div>
+</section>
+
+<Divider kind="ranas" />
 
 <!-- About / story, with sustainability folded in -->
 <section class="section section--surface" aria-labelledby="about-title">
@@ -88,15 +104,6 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   </div>
 </section>
 
-<!-- Gallery -->
-<section class="section" aria-labelledby="gallery-title">
-  <div class="container">
-    <SectionHead title={t.gallery.title} lead={t.gallery.lead} center id="gallery-title" />
-    <GalleryTabs lang={lang} idPrefix="home-gal" />
-    <div class="section-foot"><a class="btn btn--outline" href={url(lang, 'gallery')}>{t.gallery.seeAll}</a></div>
-  </div>
-</section>
-
 <!-- FAQ: a compact bar the visitor opens only if they want to -->
 <section class="faq-bar section--surface" aria-labelledby="faq-title">
   <div class="container">
@@ -116,10 +123,12 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   </div>
 </section>
 
+<Divider kind="mariposas" />
+
 <ContactCta lang={lang} />
 
 <style>
-  .strip { padding-block: var(--space-xl); border-bottom: 1px solid var(--border); }
+  .strip { padding-block: var(--space-2xl); }
   .strip__list { display: grid; gap: var(--space-md) var(--space-xl); list-style: none; padding: 0; }
   @media (min-width: 640px) { .strip__list { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .strip__list { grid-template-columns: repeat(4, 1fr); } }
@@ -143,8 +152,8 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   .about__sus :global(svg) { color: var(--accent); }
   .about__link { margin-top: var(--space-lg); }
 
-  .faq-bar { padding-block: var(--space-xl); }
-  .faq-bar__box { border-block: 1px solid var(--border); interpolate-size: allow-keywords; }
+  .faq-bar { padding-block: var(--space-2xl); }
+  .faq-bar__box { interpolate-size: allow-keywords; }
   .faq-bar__sum {
     display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
     min-height: 72px; padding: var(--space-md) 0; cursor: pointer; list-style: none;

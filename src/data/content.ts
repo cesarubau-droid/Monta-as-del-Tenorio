@@ -99,7 +99,7 @@ export const faqs: Faq[] = [
 ];
 
 /**
- * Trust badges. Only verified data: Booking, Airbnb and Tripadvisor listings
+ * Trust badges. Only verified data: Booking and Airbnb listings
  * (links come from env vars) and the Airbnb rating read from the public
  * listing on 30 Sep 2026 — update rating/reviewCount when they change.
  * ICT stays disabled until the owners confirm it.
@@ -118,7 +118,6 @@ export interface TrustBadge {
 
 export const trustBadges: TrustBadge[] = [
   { id: 'airbnb', label: 'Airbnb', kind: 'listing', enabled: true, url: site.listings.airbnb, rating: 4.88, reviewCount: 57 },
-  { id: 'tripadvisor', label: 'Tripadvisor', kind: 'listing', enabled: true, url: site.listings.tripadvisor, rating: null },
   { id: 'booking', label: 'Booking.com', kind: 'listing', enabled: true, url: site.listings.booking, rating: null },
   { id: 'ict', label: 'ICT', kind: 'certification', enabled: false, url: null, rating: null },
 ];
@@ -162,12 +161,12 @@ export const sustainability: { id: string; icon: string; title: L; text: L }[] =
 
 /**
  * Guest reviews — ONLY real reviews copied from the public listings
- * (Airbnb, Tripadvisor, Booking.com, Google). Keep the text exactly as the
+ * (Airbnb, Booking.com, Google). Keep the text exactly as the
  * guest wrote it, in its original language (`lang`). The reviews block in the
  * "Book with confidence" section stays hidden while this list is empty.
  * Shape: { text: '…', lang: 'es', name: 'Ana', from: 'Canadá', date: '2026-08', rating: 5, source: 'airbnb' }
  */
-export type ReviewSource = 'airbnb' | 'tripadvisor' | 'booking' | 'google';
+export type ReviewSource = 'airbnb' | 'booking' | 'google';
 export interface Review {
   text: string;
   lang: Lang;
