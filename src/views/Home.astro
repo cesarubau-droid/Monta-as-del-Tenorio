@@ -9,6 +9,7 @@ import GalleryTabs from '../components/GalleryTabs.astro';
 import Trust from '../components/Trust.astro';
 import FaqList from '../components/FaqList.astro';
 import ContactCta from '../components/ContactCta.astro';
+import Divider from '../components/Divider.astro';
 import { cabins, tours } from '../data/offer';
 import { faqs, sustainability } from '../data/content';
 import { useT } from '../i18n/ui';
@@ -49,6 +50,8 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   </div>
 </section>
 
+<Divider />
+
 <!-- Tours -->
 <section class="section section--surface" id="tours" aria-labelledby="tours-title">
   <div class="container">
@@ -58,6 +61,8 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
     </div>
   </div>
 </section>
+
+<Divider />
 
 <!-- Reviews: social proof while the visitor is deciding -->
 <Trust lang={lang} />
@@ -88,6 +93,8 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   </div>
 </section>
 
+<Divider />
+
 <!-- Gallery -->
 <section class="section" aria-labelledby="gallery-title">
   <div class="container">
@@ -115,6 +122,8 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
     </details>
   </div>
 </section>
+
+<Divider />
 
 <ContactCta lang={lang} />
 
