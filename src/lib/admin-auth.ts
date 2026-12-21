@@ -59,9 +59,9 @@ export function guard(astro: AstroGlobal): Response | null {
   return null;
 }
 
-/** Asks Vercel to rebuild the site so the static pages show the new prices. */
+/** Asks Cloudflare (Workers Builds deploy hook) to rebuild the site so the static pages show the new prices. */
 export async function triggerRebuild(): Promise<boolean> {
-  const hook = process.env.VERCEL_DEPLOY_HOOK_URL;
+  const hook = process.env.DEPLOY_HOOK_URL;
   if (!hook) return false;
   try {
     const res = await fetch(hook, { method: 'POST' });

@@ -209,7 +209,7 @@ export function reservationWhatsapp(ref: string, r: Reservation): string | null 
 }
 
 /* Best-effort rate limit per serverless instance (5 requests / 10 min / IP).
- * For stronger protection use Vercel Firewall rate limiting or Cloudflare Turnstile. */
+ * For stronger protection use Cloudflare rate limiting rules or Turnstile. */
 const WINDOW = 600_000;
 const MAX_IPS = 5000;
 const hits = new Map<string, number[]>();

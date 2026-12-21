@@ -1,5 +1,5 @@
 /**
- * POST /api/inquiry — reservation & contact requests (Vercel serverless function).
+ * POST /api/inquiry — reservation & contact requests (runs in the Cloudflare Worker).
  * Accepts JSON (fetch from the forms) or form-encoded (no-JS fallback).
  */
 import type { APIRoute } from 'astro';

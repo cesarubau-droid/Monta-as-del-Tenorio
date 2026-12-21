@@ -5,11 +5,11 @@
  *  1. Crea una hoja de cálculo nueva en Google Sheets.
  *  2. Extensiones → Apps Script → pega este archivo completo → Guardar.
  *  3. Configuración del proyecto (⚙) → Propiedades de la secuencia de comandos:
- *       WEBHOOK_SECRET = (el mismo valor que GOOGLE_SHEETS_WEBHOOK_SECRET en Vercel)
+ *       WEBHOOK_SECRET = (el mismo valor que GOOGLE_SHEETS_WEBHOOK_SECRET en Cloudflare)
  *       NOTIFY_EMAIL   = (opcional) correo que recibe un aviso por cada solicitud
  *  4. Implementar → Nueva implementación → Tipo: Aplicación web
  *       Ejecutar como: Yo · Quién tiene acceso: Cualquier persona
- *  5. Copia la URL de la aplicación web (termina en /exec) → GOOGLE_SHEETS_WEBHOOK_URL en Vercel.
+ *  5. Copia la URL de la aplicación web (termina en /exec) → GOOGLE_SHEETS_WEBHOOK_URL en Cloudflare.
  *
  * Las pestañas "Reservations" y "Contacts" se crean solas con sus encabezados.
  */

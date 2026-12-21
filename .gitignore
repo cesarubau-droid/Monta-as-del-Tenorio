@@ -23,3 +23,11 @@ package-lock.json
 
 # Local test database (PGlite)
 .pglite/
+
+# Generated at build time (scripts/write-headers.mjs)
+public/_headers
+
+# Cloudflare build output and local state
+.cloudflare/
+.wrangler/
+.dev.vars*

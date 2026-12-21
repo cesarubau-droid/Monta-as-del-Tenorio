@@ -2,7 +2,7 @@
 
 Sitio oficial de **Montañas del Tenorio**: cabañas familiares y tours (tubing, chocolate y caminata nocturna) en Río Celeste, junto al Volcán Tenorio, Costa Rica. Bilingüe (EN/ES), orientado a reservas.
 
-- **Producción:** desplegado en Vercel desde la rama `main`.
+- **Producción:** Cloudflare Workers, publicado desde la rama `main`.
 - **Fuente de verdad del contenido:** `MONTANAS-DEL-TENORIO-COMPLETE.md` (documentación del proyecto, septiembre 2026).
 
 ---
@@ -12,7 +12,8 @@ Sitio oficial de **Montañas del Tenorio**: cabañas familiares y tours (tubing,
 | Pieza | Uso |
 |---|---|
 | [Astro 7](https://astro.build) | Generación de páginas estáticas (HTML + CSS, JavaScript mínimo) |
-| `@astrojs/vercel` | Adaptador de Vercel; una sola función serverless (`/api/inquiry`) |
+| `@astrojs/cloudflare` | Adaptador de Cloudflare Workers: las páginas son estáticas y `/api/*` y `/admin` corren en el Worker |
+| `cf` (dev) | CLI de Cloudflare para probar en local (`npx cf dev`) y publicar |
 | `@astrojs/sitemap` | `sitemap-index.xml` con alternativas `hreflang` EN/ES |
 | CSS propio | Tokens de diseño de la especificación (sin frameworks) |
 | `@fontsource-variable/fraunces`, `@fontsource/work-sans` | Tipografías del sitio, servidas desde el propio dominio |
@@ -66,7 +67,7 @@ npm run dev               # http://localhost:4321
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Genera imágenes provisionales y OG → build de producción (`.vercel/output`) → cabeceras de seguridad |
+| `npm run build` | Genera imágenes provisionales, OG y `public/_headers` → build de producción (`.cloudflare/output`) |
 | `npm run placeholders` | Regenera las imágenes provisionales |
 | `npm run optimize-photos` | Prepara las fotografías definitivas (ver abajo) |
 
@@ -115,7 +116,7 @@ docs/google-apps-script.gs   # Webhook de Google Sheets
 
 ## Variables de entorno
 
-Todas están documentadas en [`.env.example`](.env.example). Las `PUBLIC_*` se incrustan al compilar → **después de cambiarlas en Vercel hay que volver a desplegar** (Deployments → ⋯ → Redeploy). Si una variable está vacía, el botón correspondiente se oculta.
+Todas están documentadas en [`.env.example`](.env.example). Las `PUBLIC_*` se incrustan al compilar → **después de cambiarlas en Cloudflare hay que volver a publicar** (Deployments → ⋯ → Retry build). Si una variable está vacía, el botón correspondiente se oculta.
 
 | Variable | Obligatoria | Ejemplo |
 |---|---|---|
@@ -153,14 +154,14 @@ Dueños confirman en /admin ─► las fechas y cupos quedan bloqueados para los
 | Fechas bloqueadas | Cerrar noches de una cabaña (mantenimiento, reservas de Airbnb/Booking, uso familiar). |
 | Precios y cupos | Precio por noche, personas incluidas, persona adicional, máximo y temporadas de cada cabaña; precio adulto/niño, mínimo y cupo por horario de cada tour. |
 
-Al guardar precios, el carrito los usa de inmediato y el sitio se vuelve a publicar solo (si `VERCEL_DEPLOY_HOOK_URL` está definido) para que las tarjetas muestren los precios nuevos.
+Al guardar precios, el carrito los usa de inmediato y el sitio se vuelve a publicar solo (si `DEPLOY_HOOK_URL` está definido) para que las tarjetas muestren los precios nuevos.
 
-### Configuración en Vercel (una sola vez)
+### Configuración en Cloudflare (una sola vez)
 
-1. **Base de datos:** Vercel → Project → **Storage → Create Database → Neon (Postgres)** → conectar al proyecto (Production y Preview). Esto crea `DATABASE_URL`; las tablas se crean solas en el primer uso.
-2. **Contraseña del panel:** Settings → Environment Variables → `ADMIN_PASSWORD` (mínimo 8 caracteres, mejor 16 o más).
-3. **Publicar al guardar precios:** Settings → Git → **Deploy Hooks** → crear uno para la rama `main` → copiar la URL a `VERCEL_DEPLOY_HOOK_URL`.
-4. **Redeploy.** Luego entra a `https://<tu-dominio>/admin/`, revisa los precios y cupos y guárdalos una vez.
+1. **Base de datos:** una base Neon (Postgres). Su cadena de conexión va en `DATABASE_URL`; las tablas se crean solas en el primer uso.
+2. **Contraseña del panel:** Worker → **Settings → Variables and Secrets** → `ADMIN_PASSWORD` como secreto (mínimo 8 caracteres, mejor 16 o más).
+3. **Publicar al guardar precios:** Worker → **Settings → Builds → Deploy Hooks** → crear uno para la rama `main` → copiar la URL a `DEPLOY_HOOK_URL`.
+4. **Volver a publicar.** Luego entra a `https://<tu-dominio>/admin/`, revisa los precios y cupos y guárdalos una vez.
 
 Sin `DATABASE_URL` el carrito sigue funcionando con los precios de `src/data/offer.ts`, sin bloquear fechas, y todo se confirma por WhatsApp.
 
@@ -171,10 +172,10 @@ Sin `DATABASE_URL` el carrito sigue funcionando con los precios de `src/data/off
 1. Crea una hoja nueva en Google Sheets (p. ej. "Reservas Montañas del Tenorio").
 2. **Extensiones → Apps Script**, borra el contenido y pega [`docs/google-apps-script.gs`](docs/google-apps-script.gs). Guarda.
 3. ⚙ **Configuración del proyecto → Propiedades de la secuencia de comandos**:
-   - `WEBHOOK_SECRET` = una cadena aleatoria larga (la misma que irá en Vercel).
+   - `WEBHOOK_SECRET` = una cadena aleatoria larga (la misma que irá en Cloudflare).
    - `NOTIFY_EMAIL` = (opcional) correo que recibe un aviso por cada solicitud.
 4. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: *Yo*. Acceso: *Cualquier persona*. Autoriza los permisos.
-5. Copia la URL `…/exec` → `GOOGLE_SHEETS_WEBHOOK_URL` en Vercel; el secreto → `GOOGLE_SHEETS_WEBHOOK_SECRET`. Redeploy.
+5. Copia la URL `…/exec` → `GOOGLE_SHEETS_WEBHOOK_URL` en Cloudflare; el secreto → `GOOGLE_SHEETS_WEBHOOK_SECRET`. Redeploy.
 6. Prueba enviando una reserva: aparecerá en la pestaña **Reservations** con estado "Nuevo". Las columnas `status`, `depositSent` y `notes` son para uso interno.
 
 > Si cambias el código del Apps Script, crea una **nueva versión** de la implementación (Implementar → Administrar implementaciones → editar → Nueva versión) para que la URL siga funcionando.
@@ -224,20 +225,23 @@ Cada imagen tiene un **id** en [`src/data/media.ts`](src/data/media.ts), que tam
      alt: { en: 'Rustic wooden cabin surrounded by forest', es: 'Cabaña rústica de madera rodeada de bosque' } }],
    ```
    (o reemplaza la llamada `ph(...)` por un objeto así). `alt` descriptivo, menos de 125 caracteres.
-4. Commit (incluye los `.jpg`/`.webp` nuevos de `public/images/`) → push → Vercel despliega solo. Los `.svg` provisionales se generan en cada build y no se versionan, así que no hace falta borrarlos.
+4. Commit (incluye los `.jpg`/`.webp` nuevos de `public/images/`) → push → Cloudflare publica solo. Los `.svg` provisionales se generan en cada build y no se versionan, así que no hace falta borrarlos.
 
 La nota "Imagen provisional" del hero y de la galería desaparece automáticamente cuando ninguna imagen de esa sección es provisional. El logo es una imagen de 955 px: si llega en SVG, reemplázalo en `src/components/Logo.astro`.
 
-## GitHub y Vercel
+## GitHub y Cloudflare
 
 - Repositorio: `cesarubau-droid/Monta-as-del-Tenorio`, rama estable `main`.
-- Vercel: proyecto importado desde GitHub. `main` → **Production**; cualquier otra rama o Pull Request → **Preview** con su propia URL.
-- Framework preset: **Astro** (detectado). Build command: `npm run build`. Output: automático (`.vercel/output`). Node: 22.x.
-- Flujo de trabajo: crea una rama → PR → revisa el Preview → merge a `main` → producción.
+- Paso a paso para conectar la cuenta y pasar las claves desde Vercel: [`docs/migracion-cloudflare.md`](docs/migracion-cloudflare.md).
+- Cloudflare: Worker conectado a GitHub con **Workers Builds**. `main` → producción; cualquier otra rama o Pull Request → versión de prueba con su propia URL.
+- Build command: `npm run build`. Deploy command: `npx cf deploy --prebuilt`. Node: 22.x.
+- Variables: las de **Settings → Variables and Secrets** las usa el sitio al responder; las que se leen al compilar (`PUBLIC_*` y `DATABASE_URL`, que da los precios de las tarjetas) van también en **Settings → Builds → Variables**.
+- Flujo de trabajo: crea una rama → PR → revisa la versión de prueba → merge a `main` → producción.
+- Probar en local como en Cloudflare: `npm run build` y luego `npx astro preview`.
 
 ### Dominio
 
-Vercel → Project → **Settings → Domains → Add** → escribe el dominio → configura en tu proveedor DNS los registros que indique Vercel (normalmente `A 76.76.21.21` para el dominio raíz y `CNAME cname.vercel-dns.com` para `www`). Luego define `PUBLIC_SITE_URL=https://tu-dominio` y redeploy (canonical, sitemap y Open Graph usan esa URL).
+Worker → **Settings → Domains & Routes → Add → Custom domain** → escribe el dominio. El dominio tiene que estar en tu cuenta de Cloudflare (Cloudflare indica qué servidores de nombres poner en tu proveedor). Luego define `PUBLIC_SITE_URL=https://tu-dominio` y redeploy (canonical, sitemap y Open Graph usan esa URL).
 
 ## Calidad verificada
 
