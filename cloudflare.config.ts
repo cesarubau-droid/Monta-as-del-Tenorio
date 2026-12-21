@@ -4,7 +4,7 @@ import { bindings, defineConfig } from 'cf/config';
 // Cloudflare dashboard (Settings → Variables and Secrets) or in .dev.vars for local tests.
 export default defineConfig({
   worker: {
-    name: 'montanas-del-tenorio',
+    name: 'montanasdeltenoriopage',
     compatibilityDate: '2026-12-16',
     observability: { enabled: true },
     env: {

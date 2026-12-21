@@ -15,7 +15,7 @@ Guía paso a paso para pasar el sitio a Cloudflare sin quedarse sin página. Ver
 
 1. Entra a [dash.cloudflare.com](https://dash.cloudflare.com) (crea la cuenta si no tienes).
 2. **Workers & Pages → Create → Import a repository** → conecta GitHub y elige `Monta-as-del-Tenorio`.
-3. Nombre del proyecto: `montanas-del-tenorio`. Rama de producción: `main`.
+3. Nombre del proyecto: `montanasdeltenoriopage` (el mismo de `cloudflare.config.ts`). Rama de producción: `main`.
 4. Cloudflare detecta que el proyecto usa `cf` y propone los comandos. Revisa que queden así:
    - **Build command:** `npm run build` (no `npx cf build`: el nuestro también genera imágenes y encabezados).
    - **Deploy command:** `npx cf deploy --prebuilt`
@@ -29,7 +29,7 @@ Worker → **Settings → Build → Variables and secrets**. Se usan al armar la
 | Variable | Valor |
 |---|---|
 | `NODE_VERSION` | `22` |
-| `PUBLIC_SITE_URL` | Por ahora la dirección `https://montanas-del-tenorio.<tu-cuenta>.workers.dev`. Cuando tengas dominio, cámbiala. |
+| `PUBLIC_SITE_URL` | Por ahora la dirección `https://montanasdeltenoriopage.<tu-cuenta>.workers.dev`. Cuando tengas dominio, cámbiala. |
 | Todas las `PUBLIC_*` | El mismo valor que en Vercel |
 | `DATABASE_URL` | El mismo valor que en Vercel. Con ella las tarjetas muestran los precios guardados en el panel. |
 
@@ -48,7 +48,7 @@ Worker → **Settings → Builds → Deploy Hooks → Create** → rama `main` �
 ## 5. Probar
 
 1. En GitHub, en el PR de la migración, Cloudflare deja un enlace a la versión de prueba. Revisa portada, calendario, carrito, formulario de contacto y `/admin/`.
-2. Si todo está bien, fusiona el PR. Cloudflare publica `main` en `https://montanas-del-tenorio.<tu-cuenta>.workers.dev`.
+2. Si todo está bien, fusiona el PR. Cloudflare publica `main` en `https://montanasdeltenoriopage.<tu-cuenta>.workers.dev`.
 3. Vercel intentará compilar `main` y fallará, porque el código ya es para Cloudflare. **Es normal:** Vercel sigue mostrando la última versión buena.
 4. En el sitio de Cloudflare: entra a `/admin/`, guarda los precios una vez y confirma que en 1 o 2 minutos se vuelve a publicar.
 
