@@ -77,8 +77,8 @@ npm run dev               # http://localhost:4321
 src/
 ├── pages/
 │   ├── [...path].astro      # Router único: todas las páginas EN (/) y ES (/es)
-│   ├── api/inquiry.ts       # POST contacto → Google Sheets
-│   ├── api/cart.ts          # POST carrito → base de datos + Google Sheets → WhatsApp
+│   ├── api/inquiry.ts       # POST contacto → aviso por Telegram
+│   ├── api/cart.ts          # POST carrito → base de datos + aviso por Telegram → WhatsApp opcional
 │   ├── api/booking.ts       # GET precios y disponibilidad para el carrito
 │   ├── admin/               # Panel: reservas, fechas bloqueadas, precios y cupos
 │   ├── 404.astro            # 404 bilingüe
@@ -93,11 +93,11 @@ src/
 │   ├── legal.ts             # Privacidad, términos, reservas y cancelaciones
 │   └── media.ts             # REGISTRO DE IMÁGENES (único lugar para cambiar fotos)
 ├── i18n/                    # routes.ts (URLs) + ui.ts (textos EN/ES)
-├── lib/inquiry.ts           # Validación, almacenamiento y mensaje de WhatsApp
+├── lib/inquiry.ts           # Validación, texto del aviso y mensaje de WhatsApp
+├── lib/telegram.ts          # Aviso a los dueños por Telegram
 ├── scripts/                 # analytics.ts, forms.ts (JS del navegador)
 └── styles/global.css        # Tokens de diseño + estilos base
 public/images/               # Fotos por sección (los .svg provisionales se generan al compilar)
-docs/google-apps-script.gs   # Webhook de Google Sheets
 ```
 
 **Rutas:** inglés en la raíz (`/cabins`, `/tours/tubing`) y español bajo `/es` (`/es/cabins`). El selector EN/ES del header lleva a la misma página en el otro idioma. Cada página tiene su propio `title`, `description`, `canonical`, `hreflang` y Open Graph en su idioma.
@@ -123,8 +123,8 @@ Todas están documentadas en [`.env.example`](.env.example). Las `PUBLIC_*` se i
 | `PUBLIC_SITE_URL` | Sí (con dominio) | `https://www.montanasdeltenorio.com` |
 | `PUBLIC_WHATSAPP_NUMBER` | Sí | `506XXXXXXXX` (solo dígitos, con código de país) |
 | `PUBLIC_CONTACT_EMAIL` | Recomendada | `reservas@…` |
-| `GOOGLE_SHEETS_WEBHOOK_URL` | Sí | `https://script.google.com/macros/s/…/exec` |
-| `GOOGLE_SHEETS_WEBHOOK_SECRET` | Sí | cadena aleatoria larga |
+| `TELEGRAM_BOT_TOKEN` | Sí | token que da @BotFather (secreto) |
+| `TELEGRAM_CHAT_ID` | Sí | número del chat o grupo que recibe los avisos |
 | `PUBLIC_INSTAGRAM_URL`, `PUBLIC_FACEBOOK_URL`, `PUBLIC_TIKTOK_URL` | Recomendadas | URL del perfil |
 | `PUBLIC_BOOKING_URL`, `PUBLIC_AIRBNB_URL` | Opcionales | URL del anuncio |
 | `PUBLIC_MAPS_URL`, `PUBLIC_MAPS_EMBED_URL` | Opcionales | Enlace / embed de Google Maps |
@@ -135,8 +135,8 @@ Todas están documentadas en [`.env.example`](.env.example). Las `PUBLIC_*` se i
 
 ```
 Tarjeta "Agregar" ─► ventana con calendario (fechas ocupadas en gris) ─► carrito (/reserve, guardado en el navegador)
-Carrito ─► /api/cart ─► recalcula precios y disponibilidad ─► base de datos (panel) + Google Sheets (aviso por correo)
-                                                         └──► WhatsApp con el resumen, el total y la referencia MT-AAMMDD-XXXX
+Carrito ─► /api/cart ─► recalcula precios y disponibilidad ─► base de datos (panel) + aviso por Telegram
+                                                         └──► WhatsApp (opcional) con el resumen, el total y la referencia MT-AAMMDD-XXXX
 Dueños confirman en /admin ─► las fechas y cupos quedan bloqueados para los demás clientes
 ```
 
@@ -167,18 +167,16 @@ Sin `DATABASE_URL` el carrito sigue funcionando con los precios de `src/data/off
 
 **En local:** `npm run dev` sin `DATABASE_URL` crea una base de prueba en `.pglite/` (no se sube a git). Define `ADMIN_PASSWORD` en `.env` para entrar al panel.
 
-### Google Sheets
+### Avisos por Telegram
 
-1. Crea una hoja nueva en Google Sheets (p. ej. "Reservas Montañas del Tenorio").
-2. **Extensiones → Apps Script**, borra el contenido y pega [`docs/google-apps-script.gs`](docs/google-apps-script.gs). Guarda.
-3. ⚙ **Configuración del proyecto → Propiedades de la secuencia de comandos**:
-   - `WEBHOOK_SECRET` = una cadena aleatoria larga (la misma que irá en Cloudflare).
-   - `NOTIFY_EMAIL` = (opcional) correo que recibe un aviso por cada solicitud.
-4. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: *Yo*. Acceso: *Cualquier persona*. Autoriza los permisos.
-5. Copia la URL `…/exec` → `GOOGLE_SHEETS_WEBHOOK_URL` en Cloudflare; el secreto → `GOOGLE_SHEETS_WEBHOOK_SECRET`. Redeploy.
-6. Prueba enviando una reserva: aparecerá en la pestaña **Reservations** con estado "Nuevo". Las columnas `status`, `depositSent` y `notes` son para uso interno.
+Cada reserva del carrito y cada mensaje de contacto llega como un mensaje privado de Telegram.
 
-> Si cambias el código del Apps Script, crea una **nueva versión** de la implementación (Implementar → Administrar implementaciones → editar → Nueva versión) para que la URL siga funcionando.
+1. En Telegram abre **@BotFather**, envía `/newbot` y sigue los pasos. Te da el token del bot → `TELEGRAM_BOT_TOKEN`.
+2. Crea un grupo privado con quienes atienden las reservas, agrega el bot y envía `/start` en el grupo.
+3. Abre en tu navegador `https://api.telegram.org/bot<TOKEN>/getUpdates` y copia el número `chat.id` del grupo (empieza con `-`) → `TELEGRAM_CHAT_ID`.
+4. Guarda los dos como secretos en el Worker y prueba el formulario de contacto.
+
+> El token es una contraseña: quien lo tenga controla el bot. Si se filtra, pide otro con `/revoke` en @BotFather. Los mensajes de contacto solo quedan en Telegram; las reservas también se guardan en el panel.
 
 ### WhatsApp
 

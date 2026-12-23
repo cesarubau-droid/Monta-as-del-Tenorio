@@ -7,7 +7,6 @@ Guía paso a paso para pasar el sitio a Cloudflare sin quedarse sin página. Ver
 1. **Copia tus claves de Vercel.** Vercel → proyecto → **Settings → Environment Variables**. Anota en un lugar privado el valor de cada una:
    - `DATABASE_URL`
    - `ADMIN_PASSWORD` y, si existe, `ADMIN_SESSION_SECRET`
-   - `GOOGLE_SHEETS_WEBHOOK_URL` y `GOOGLE_SHEETS_WEBHOOK_SECRET`
    - Todas las que empiezan con `PUBLIC_` (WhatsApp, correo, redes, mapas, PayPal…)
 2. **La base de datos se queda donde está.** Es Neon y Cloudflare se conecta a ella con la misma `DATABASE_URL`. Como se creó desde Vercel (Storage), **no borres el proyecto de Vercel ni su base de datos** hasta completar el paso 6.
 
@@ -19,7 +18,7 @@ Guía paso a paso para pasar el sitio a Cloudflare sin quedarse sin página. Ver
 4. Cloudflare detecta que el proyecto usa `cf` y propone los comandos. Revisa que queden así:
    - **Build command:** `npm run build` (no `npx cf build`: el nuestro también genera imágenes y encabezados).
    - **Deploy command:** `npx cf deploy --prebuilt`
-   - Para otras ramas, deja el comando que proponga Cloudflare.
+   - **Preview command** (otras ramas): `npx cf previews deploy --prebuilt`
 5. Activa **Builds for non-production branches**, para que cada PR tenga su versión de prueba.
 
 ## 2. Variables para compilar
@@ -37,9 +36,9 @@ Worker → **Settings → Build → Variables and secrets**. Se usan al armar la
 
 Worker → **Settings → Variables and Secrets → Add**, tipo **Secret**. Se usan cuando el sitio responde (reservas, panel, formularios):
 
-`DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `GOOGLE_SHEETS_WEBHOOK_URL`, `GOOGLE_SHEETS_WEBHOOK_SECRET`
+`DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
 
-Si `ADMIN_SESSION_SECRET` no existía en Vercel, crea una cadena aleatoria larga.
+Si `ADMIN_SESSION_SECRET` no existía en Vercel, crea una cadena aleatoria larga. Las dos de Telegram se obtienen como explica el README ("Avisos por Telegram").
 
 ## 4. Publicar al guardar precios
 

@@ -36,11 +36,12 @@ function validate(form: HTMLFormElement, msgs: Msgs): Record<string, string> {
   if (!v('email')) errs.email = msgs.required;
   else if (!EMAIL_RE.test(v('email'))) errs.email = msgs.email;
   if (!fd.get('consent')) errs.consent = msgs.consent;
+  const digits = v('phone').replace(/\D/g, '');
   if (!isRes) {
     if (v('message').length < 2) errs.message = msgs.required;
+    if (v('phone') && (digits.length < 7 || digits.length > 15)) errs.phone = msgs.phone;
     return errs;
   }
-  const digits = v('phone').replace(/\D/g, '');
   if (!v('phone')) errs.phone = msgs.required;
   else if (digits.length < 7 || digits.length > 15) errs.phone = msgs.phone;
   if (!v('checkIn')) errs.checkIn = msgs.required;
@@ -150,7 +151,7 @@ export function initInquiryForms(): void {
           const noWa = success.querySelector<HTMLElement>('[data-no-wa]');
           const notStored = success.querySelector<HTMLElement>('[data-not-stored]');
           if (wa && data.whatsappUrl && data.stored === false && notStored) {
-            // Not saved in Sheets: the WhatsApp message is now the only copy, so say so plainly.
+            // Telegram notice failed: the WhatsApp message is now the only copy, so say so plainly.
             notStored.textContent = notStored.textContent!.replace('{id}', data.reference);
             notStored.hidden = false;
             ref?.setAttribute('hidden', '');

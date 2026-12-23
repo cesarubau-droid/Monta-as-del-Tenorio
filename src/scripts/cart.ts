@@ -510,7 +510,7 @@ function initCartPage(root: HTMLElement, c: Config) {
       root.querySelector<HTMLElement>('[data-cart-main]')!.hidden = true;
       const wa = success.querySelector<HTMLAnchorElement>('[data-cart-wa]')!;
       const text = success.querySelector<HTMLElement>('[data-cart-success-text]')!;
-      text.textContent = fmt(out.whatsappUrl ? t.successText : t.successNoWa, { id: out.reference });
+      text.textContent = fmt(!out.whatsappUrl ? t.successNoWa : out.stored ? t.successText : t.successNotStored, { id: out.reference });
       if (out.whatsappUrl) { wa.href = out.whatsappUrl; wa.hidden = false; }
       success.hidden = false;
       success.focus();

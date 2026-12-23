@@ -1,14 +1,15 @@
 /**
  * POST /api/cart/ — sends the cart as a reservation request.
  * Re-prices and re-checks availability on the server, saves the reservation
- * (panel + Google Sheets) and returns a WhatsApp link with the full summary.
+ * (panel), notifies the owners on Telegram and returns a WhatsApp link with the full summary.
  * Online payment will replace the WhatsApp step once the payment provider is ready.
  */
 import type { APIRoute } from 'astro';
 import { cabins, tours, formatMoney } from '../../data/offer';
 import { checkCart, createReservation, parseCart, type PricedCart } from '../../lib/booking';
 import { hasDatabase } from '../../lib/db';
-import { makeReference, parseCustomer, rateLimited, storeInquiry, type Fields } from '../../lib/inquiry';
+import { customerNotice, makeReference, parseCustomer, rateLimited, type Fields } from '../../lib/inquiry';
+import { notifyOwners } from '../../lib/telegram';
 import { whatsappUrl } from '../../data/site';
 import { useT, fmt } from '../../i18n/ui';
 import type { Lang } from '../../i18n/routes';
@@ -68,18 +69,17 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     }
   }
 
-  // Google Sheets row + e-mail notice (same webhook as the contact form), best effort.
   const lines = cartLines(priced, customer.lang);
-  const first = [...priced.cabins.map((c) => c.checkIn), ...priced.tours.map((x) => x.date)].sort()[0];
-  const sheet = await storeInquiry(ref, {
-    type: 'reservation', lang: customer.lang, name: customer.name, email: customer.email, phone: customer.phone,
-    country: customer.country, checkIn: first, checkOut: priced.cabins.map((c) => c.checkOut).sort().at(-1) ?? '',
-    adults: Math.max(0, ...priced.cabins.map((c) => c.guests), ...priced.tours.map((x) => x.adults)),
-    children: Math.max(0, ...priced.tours.map((x) => x.children)),
-    cabin: priced.cabins.map((c) => c.cabin).join(', ') || 'none', tours: priced.tours.map((x) => x.tour), breakfast: false,
-    message: [...lines, customer.message].filter(Boolean).join('\n'),
-  });
-  stored ||= sheet.stored;
+  const notified = await notifyOwners(ref, [
+    '🏡 Nueva reserva del carrito',
+    `Referencia: ${ref}`,
+    ...customerNotice(customer),
+    '',
+    ...cartLines(priced, 'es'),
+    ...(customer.message ? ['', customer.message] : []),
+    ...(stored ? [] : ['', '⚠️ No se guardó en el panel: anótala a mano.']),
+  ]);
+  stored ||= notified;
 
   const t = useT(customer.lang).cart;
   const wa = whatsappUrl([fmt(t.waIntro, { ref }), `• ${customer.name}`, ...lines, t.waOutro].join('\n'));

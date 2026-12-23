@@ -39,6 +39,12 @@ const msgs = { ...f.errors, summary: f.errorSummary, sending: f.sending };
     </div>
   </div>
   <div class="field">
+    <label for="c-phone">{f.phoneOptional}</label>
+    <input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="c-phone-hint c-phone-err" />
+    <p class="hint" id="c-phone-hint">{f.phoneHint}</p>
+    <p class="error" id="c-phone-err" data-error-for="phone"></p>
+  </div>
+  <div class="field">
     <label for="c-message">{f.message}<span class="req" aria-hidden="true"> *</span></label>
     <textarea id="c-message" name="message" rows="5" required maxlength="2000" aria-describedby="c-message-err"></textarea>
     <p class="error" id="c-message-err" data-error-for="message"></p>
