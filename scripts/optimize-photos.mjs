@@ -23,7 +23,7 @@ const OUT = path.resolve('public/images');
 
 // Find the folder + ratio for each id by reading the provisional SVG location.
 const registry = await readFile(path.resolve('src/data/media.ts'), 'utf8');
-const ratios = { '16:9': 16 / 9, '3:2': 3 / 2, '4:3': 4 / 3 };
+const ratios = { '16:9': 16 / 9, '3:2': 3 / 2, '4:3': 4 / 3, '4:5': 4 / 5 };
 // Crop anchor per photo when the automatic one ('attention') cuts off the subject:
 // a sharp gravity ('bottom', 'centre'…) or a focus point { x, y } as fractions of the photo.
 const POSITION = {
@@ -34,6 +34,7 @@ const POSITION = {
   'night-1': { x: 0.5, y: 0.5 },
   'night-2': { x: 0.55, y: 0.5 },
   'night-4': { x: 0.5, y: 0.55 },
+  'river-access': { x: 0.5, y: 0.57 },
 };
 
 /** Crops the largest box of `ratio` centred on the focus point (clamped to the image). */
