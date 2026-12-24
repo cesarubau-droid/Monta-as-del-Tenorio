@@ -145,6 +145,8 @@ export const cabins: Cabin[] = [
 export interface Tour {
   slug: string;
   image: string;
+  /** Large photo for the tour page when there is no video. */
+  cover?: string;
   name: L;
   /** Part of the name highlighted in the page title. */
   accent: L;
@@ -191,6 +193,13 @@ export const tours: Tour[] = [
     image: 'tour-chocolate',
     name: { en: 'Chocolate Tour', es: 'Tour de Chocolate' },
     accent: { en: 'Chocolate', es: 'Chocolate' },
+    cover: 'chocolate-cover',
+    photos: [
+      { id: 'chocolate-1', caption: { en: 'Grinding cacao by hand', es: 'Moliendo el cacao a mano' } },
+      { id: 'chocolate-2', caption: { en: 'Among the cacao trees', es: 'Entre los árboles de cacao' } },
+      { id: 'chocolate-3', caption: { en: 'Cacao flower', es: 'La flor del cacao' } },
+      { id: 'chocolate-4', caption: { en: 'Sharing the stories of cacao', es: 'Compartiendo las historias del cacao' } },
+    ],
     hours: 1.5,
     price: {
       amount: 35,

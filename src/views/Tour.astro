@@ -42,7 +42,7 @@ const wa = whatsappUrl(lang === 'es' ? `¡Hola! Me interesa el tour: ${name}.` :
     </div>
   </div>
   <div class="tour__media" data-tour={tour.slug}>
-    {tour.video ? <AutoVideo lang={lang} {...tour.video} eager /> : <Photo id={tour.image} lang={lang} sizes="(min-width: 900px) 52vw, 100vw" eager />}
+    {tour.video ? <AutoVideo lang={lang} {...tour.video} eager /> : <Photo id={tour.cover ?? tour.image} lang={lang} sizes="(min-width: 900px) 52vw, 100vw" eager />}
   </div>
 </section>
 
@@ -96,7 +96,7 @@ const wa = whatsappUrl(lang === 'es' ? `¡Hola! Me interesa el tour: ${name}.` :
   .tour__media { position: relative; height: min(110vw, 620px); overflow: hidden; background: var(--surface-2); }
   .tour__media[data-tour='tubing'] { --focus-point: 82% 50%; }
   .tour__media[data-tour='night-walk'] { --focus-point: 50% 52%; }
-  .tour__media > :global(:is(picture, img)) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tour__media :global(:is(picture, img)) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .tour__text { padding: var(--space-md) var(--gutter) var(--space-xl); }
   .tour h1 { margin-top: var(--space-sm); font-size: clamp(2.75rem, 5.2vw, 4.75rem); line-height: 1.03; }
   .tour h1 em:not(.river-name) { color: var(--green); }
