@@ -123,7 +123,7 @@ Todas están documentadas en [`.env.example`](.env.example). Las `PUBLIC_*` se i
 | `PUBLIC_SITE_URL` | Sí (con dominio) | `https://www.montanasdeltenorio.com` |
 | `PUBLIC_WHATSAPP_NUMBER` | Sí | `506XXXXXXXX` (solo dígitos, con código de país) |
 | `PUBLIC_CONTACT_EMAIL` | Recomendada | `reservas@…` |
-| `TELEGRAM_BOT_TOKEN` | Sí | token que da @BotFather (secreto) |
+| `TELEGRAM_RESERVAS_BOT_TOKEN` | Sí | token que da @BotFather (secreto) |
 | `TELEGRAM_CHAT_ID` | Sí | número del chat o grupo que recibe los avisos |
 | `PUBLIC_INSTAGRAM_URL`, `PUBLIC_FACEBOOK_URL`, `PUBLIC_TIKTOK_URL` | Recomendadas | URL del perfil |
 | `PUBLIC_BOOKING_URL`, `PUBLIC_AIRBNB_URL` | Opcionales | URL del anuncio |
@@ -171,7 +171,7 @@ Sin `DATABASE_URL` el carrito sigue funcionando con los precios de `src/data/off
 
 Cada reserva del carrito y cada mensaje de contacto llega como un mensaje privado de Telegram.
 
-1. En Telegram abre **@BotFather**, envía `/newbot` y sigue los pasos. Te da el token del bot → `TELEGRAM_BOT_TOKEN`.
+1. En Telegram abre **@BotFather**, envía `/newbot` y sigue los pasos. Te da el token del bot → `TELEGRAM_RESERVAS_BOT_TOKEN`.
 2. Crea un grupo privado con quienes atienden las reservas, agrega el bot y envía `/start` en el grupo.
 3. Abre en tu navegador `https://api.telegram.org/bot<TOKEN>/getUpdates` y copia el número `chat.id` del grupo (empieza con `-`) → `TELEGRAM_CHAT_ID`.
 4. Guarda los dos como secretos en el Worker y prueba el formulario de contacto.

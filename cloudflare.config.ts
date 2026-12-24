@@ -11,7 +11,7 @@ export default defineConfig({
       DATABASE_URL: bindings.secret(),
       ADMIN_PASSWORD: bindings.secret(),
       ADMIN_SESSION_SECRET: bindings.secret(),
-      TELEGRAM_BOT_TOKEN: bindings.secret(),
+      TELEGRAM_RESERVAS_BOT_TOKEN: bindings.secret(),
       TELEGRAM_CHAT_ID: bindings.secret(),
       DEPLOY_HOOK_URL: bindings.secret(),
     },
