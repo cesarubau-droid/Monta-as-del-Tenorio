@@ -48,7 +48,7 @@ Worker → **Settings → Builds → Deploy Hooks → Create** → rama `main` �
 
 1. En GitHub, en el PR de la migración, Cloudflare deja un enlace a la versión de prueba. Revisa portada, calendario, carrito, formulario de contacto y `/admin/`.
 2. Si todo está bien, fusiona el PR. Cloudflare publica `main` en `https://montanasdeltenoriopage.<tu-cuenta>.workers.dev`.
-3. Vercel intentará compilar `main` y fallará, porque el código ya es para Cloudflare. **Es normal:** Vercel sigue mostrando la última versión buena.
+3. Vercel ya no publica los cambios nuevos: `vercel.json` lo apaga, porque compilaría este código sin error pero con todas las páginas en 404. Sigue mostrando la última versión buena.
 4. En el sitio de Cloudflare: entra a `/admin/`, guarda los precios una vez y confirma que en 1 o 2 minutos se vuelve a publicar.
 
 ## 6. Apagar Vercel
