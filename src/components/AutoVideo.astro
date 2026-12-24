@@ -1,0 +1,97 @@
+---
+/** Muted looping video that loads near the viewport and plays only while visible. The poster must be its first frame. */
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { useT } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  poster: string;
+  small: string;
+  large: string;
+  sizes?: string;
+  sound?: boolean;
+  eager?: boolean;
+}
+const { lang, poster, small, large, sizes = '(min-width: 900px) 48vw, 100vw', sound = false, eager = false } = Astro.props;
+const t = useT(lang).video;
+---
+<div class="video" data-small={small} data-large={large}>
+  <Photo id={poster} lang={lang} sizes={sizes} eager={eager} />
+  <video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+  <div class="video__controls" hidden>
+    <button type="button" data-play aria-label={t.play} data-on={t.pause} data-off={t.play}><Icon name="play" /><Icon name="pause" /></button>
+    {sound && <button type="button" data-sound aria-label={t.soundOn} data-on={t.soundOff} data-off={t.soundOn}><Icon name="muted" /><Icon name="sound" /></button>}
+  </div>
+</div>
+
+<script>
+  const FADE = 0.7;
+  document.querySelectorAll<HTMLElement>('.video').forEach((media) => {
+    const video = media.querySelector('video')!;
+    const playBtn = media.querySelector<HTMLButtonElement>('[data-play]')!;
+    const soundBtn = media.querySelector<HTMLButtonElement>('[data-sound]');
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches && !connection?.saveData;
+    let visible = false;
+    let loading: Promise<void> | undefined;
+
+    const paint = (btn: HTMLButtonElement, on: boolean) => {
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-label', (on ? btn.dataset.on : btn.dataset.off)!);
+    };
+
+    // Workers static assets ignore Range requests, which Safari needs to stream: load the whole file first.
+    const load = () => (loading ??= fetch((innerWidth < 900 ? media.dataset.small : media.dataset.large)!)
+      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(String(res.status)))))
+      .then((blob) => { video.src = URL.createObjectURL(blob); })
+      .catch((err) => { loading = undefined; throw err; }));
+
+    const sync = async () => {
+      paint(playBtn, wanted);
+      if (!wanted || !visible) return video.pause();
+      try {
+        await load();
+        if (wanted && visible) await video.play();
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') return;
+        wanted = false;
+        paint(playBtn, false);
+      }
+    };
+
+    // The photo underneath is the first frame, so fading out hides the jump back to the start.
+    video.addEventListener('timeupdate', () => {
+      video.classList.toggle('is-on', video.currentTime < video.duration - FADE);
+    });
+    video.addEventListener('ended', () => { video.currentTime = 0; void sync(); });
+    playBtn.addEventListener('click', () => { wanted = !wanted; void sync(); });
+    soundBtn?.addEventListener('click', () => {
+      video.muted = !video.muted;
+      paint(soundBtn, !video.muted);
+      if (!video.muted && !wanted) { wanted = true; void sync(); }
+    });
+
+    new IntersectionObserver(([entry]) => { if (entry.isIntersecting && wanted) load().catch(() => {}); }, { rootMargin: '600px' }).observe(media);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; void sync(); }, { threshold: 0.25 }).observe(media);
+    media.querySelector<HTMLElement>('.video__controls')!.hidden = false;
+  });
+</script>
+
+<style>
+  .video { position: relative; width: 100%; height: 100%; }
+  .video :global(:is(img, video)) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus-point, center); }
+  .video video { opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+  .video video.is-on { opacity: 1; }
+  .video__controls { position: absolute; top: var(--space-md); right: var(--space-md); display: flex; gap: 8px; }
+  .video__controls[hidden] { display: none; }
+  .video__controls button {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+    background: rgb(51 50 43 / 0.72); color: var(--cream); cursor: pointer;
+  }
+  .video__controls button:hover { background: var(--ink); }
+  .video__controls button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+  .video__controls button:not(.is-on) :global(svg:last-child),
+  .video__controls button.is-on :global(svg:first-child) { display: none; }
+</style>

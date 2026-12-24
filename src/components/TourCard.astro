@@ -2,6 +2,7 @@
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import PriceTag from './PriceTag.astro';
+import RiverText from './RiverText.astro';
 import { formatHours, type Tour } from '../data/offer';
 import { useT, fmt } from '../i18n/ui';
 import { url, type Lang } from '../i18n/routes';
@@ -16,7 +17,7 @@ const name = tour.name[lang];
     <Photo id={tour.image} lang={lang} />
   </div>
   <div class="card__body">
-    <h3 class="card__title">{name}</h3>
+    <h3 class="card__title"><RiverText text={name} /></h3>
     <ul class="card__meta" role="list">
       <li><Icon name="clock" size={18} /><span class="sr-only">{t.tours.duration}:</span>{fmt(t.tours.hours, { n: formatHours(tour.hours, lang) })}</li>
       <li><Icon name="compass" size={18} />{t.tours.guide}</li>
@@ -32,7 +33,7 @@ const name = tour.name[lang];
     <div class="card__foot">
       <PriceTag price={tour.price} lang={lang} kind="tour" slug={tour.slug} />
       <a
-        class="btn btn--accent"
+        class="btn btn--accent tour-card__add"
         href={`${url(lang, 'reserve')}?tour=${tour.slug}`}
         data-add-tour={tour.slug}
         data-track="tour_click"
@@ -48,4 +49,17 @@ const name = tour.name[lang];
      Así los tres pies de tarjeta miden lo mismo y los botones quedan alineados. */
   .tour-card .card__foot { align-items: center; }
   .tour-card .card__foot :global(.price__notes) { display: none; }
+
+  /* The whole card opens the tour; "Add" stays clickable on top */
+  .tour-card { position: relative; }
+  .tour-card .card__more::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+  .tour-card .card__more:focus-visible { outline: none; }
+  .tour-card:has(.card__more:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .tour-card__add { position: relative; z-index: 3; }
+  .tour-card:hover .card__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .tour-card .card__media { overflow: hidden; }
+  .tour-card .card__media :global(img) { transition: transform 600ms var(--ease); }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .tour-card:hover .card__media :global(img) { transform: scale(1.04); }
+  }
 </style>

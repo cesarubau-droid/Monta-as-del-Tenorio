@@ -1,11 +1,14 @@
 ---
-import PageHero from '../components/PageHero.astro';
+import AutoVideo from '../components/AutoVideo.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Lightbox from '../components/Lightbox.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import TourCard from '../components/TourCard.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { tours, formatHours, type Tour } from '../data/offer';
 import PriceTag from '../components/PriceTag.astro';
+import { getMedia } from '../data/media';
 import { whatsappUrl } from '../data/site';
 import { useT, fmt } from '../i18n/ui';
 import { url, type Lang } from '../i18n/routes';
@@ -14,36 +17,58 @@ interface Props { lang: Lang; tour: Tour }
 const { lang, tour } = Astro.props;
 const t = useT(lang);
 const name = tour.name[lang];
+const accent = tour.accent[lang];
+const [before, after] = name.split(accent);
 const others = tours.filter((x) => x.slug !== tour.slug);
 const wa = whatsappUrl(lang === 'es' ? `¡Hola! Me interesa el tour: ${name}.` : `Hi! I'm interested in the ${name}.`);
 ---
-<PageHero lang={lang} title={name} lead={tour.summary[lang]} crumbs={[{ label: t.nav.tours, href: url(lang, 'tours') }, { label: name }]} />
-
-<section class="section">
-  <div class="container split split--bleed">
-    <div class="tour__media">
-      <Photo id={tour.image} lang={lang} sizes="(min-width: 900px) 50vw, 100vw" eager />
+<section class="tour">
+  <div class="tour__text">
+    <Breadcrumb lang={lang} crumbs={[{ label: t.nav.tours, href: url(lang, 'tours') }, { label: name }]} />
+    <h1>{before}<em class:list={{ 'river-name': accent === 'Río Celeste' }}>{accent}</em>{after}</h1>
+    <p class="lead">{tour.summary[lang]}</p>
+    <dl class="facts">
+      <div><dt>{t.tours.duration}</dt><dd>{fmt(t.tours.hours, { n: formatHours(tour.hours, lang) })}</dd></div>
+      <div><dt>{t.tours.guideLabel}</dt><dd>{t.tours.included}</dd></div>
+      <div><dt>{t.tours.priceLabel}</dt><dd><PriceTag price={tour.price} lang={lang} kind="tour" slug={tour.slug} variant="inline" /></dd></div>
+    </dl>
+    <div class="btn-row">
+      <a class="btn btn--lg btn--accent" href={`${url(lang, 'reserve')}?tour=${tour.slug}`} data-add-tour={tour.slug} data-track="tour_click" data-track-tour={tour.slug} data-track-action="add_to_cart">{t.cart.add}</a>
+      {wa && (
+        <a class="btn btn--lg btn--outline" href={wa} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-location="tour_page" data-track-tour={tour.slug}>
+          <Icon name="whatsapp" />WhatsApp<span class="sr-only"> {t.newTab}</span>
+        </a>
+      )}
     </div>
-    <div class="tour__body">
-      <h2>{t.tours.whatToExpect}</h2>
-      <div class="prose">{tour.description[lang].map((p) => <p>{p}</p>)}</div>
-      <dl class="facts">
-        <div><dt><Icon name="clock" size={20} />{t.tours.duration}</dt><dd>{fmt(t.tours.hours, { n: formatHours(tour.hours, lang) })}</dd></div>
-        <div><dt><Icon name="compass" size={20} />{t.tours.guide}</dt><dd>{t.tours.included}</dd></div>
-        <div><dt><Icon name="calendar" size={20} />{t.tours.priceLabel}</dt><dd><PriceTag price={tour.price} lang={lang} kind="tour" slug={tour.slug} variant="inline" /></dd></div>
-      </dl>
-      <p class="muted">{t.tours.askUs}</p>
-      <div class="btn-row">
-        <a class="btn btn--lg btn--accent" href={`${url(lang, 'reserve')}?tour=${tour.slug}`} data-add-tour={tour.slug} data-track="tour_click" data-track-tour={tour.slug} data-track-action="add_to_cart">{t.cart.add}</a>
-        {wa && (
-          <a class="btn btn--lg btn--outline" href={wa} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-location="tour_page" data-track-tour={tour.slug}>
-            <Icon name="whatsapp" />WhatsApp<span class="sr-only"> {t.newTab}</span>
-          </a>
-        )}
-      </div>
+  </div>
+  <div class="tour__media" data-tour={tour.slug}>
+    {tour.video ? <AutoVideo lang={lang} {...tour.video} eager /> : <Photo id={tour.image} lang={lang} sizes="(min-width: 900px) 52vw, 100vw" eager />}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="expect-title">
+  <div class="container expect">
+    <h2 id="expect-title">{t.tours.whatToExpect}</h2>
+    <div class="prose">
+      {tour.description[lang].map((p) => <p>{p}</p>)}
+      <p>{t.tours.askUs}</p>
     </div>
   </div>
 </section>
+
+{tour.photos && (
+  <section class="shots" aria-label={t.tours.photos}>
+    {tour.photos.map(({ id, caption }) => {
+      const m = getMedia(id);
+      return (
+        <button type="button" class:list={['shots__item', { 'shots__item--tall': m.height > m.width }]} aria-label={fmt(t.carousel.open, { caption: caption[lang] })} data-src={m.src} data-w={m.width} data-h={m.height} data-alt={m.alt[lang]} data-caption={caption[lang]}>
+          <Photo id={id} lang={lang} alt="" sizes="(min-width: 900px) 38vw, 100vw" />
+        </button>
+      );
+    })}
+    <Lightbox label={t.tours.photos} lang={lang} />
+  </section>
+)}
 
 <section class="section section--surface" aria-labelledby="other-tours">
   <div class="container">
@@ -56,15 +81,55 @@ const wa = whatsappUrl(lang === 'es' ? `¡Hola! Me interesa el tour: ${name}.` :
 
 <ContactCta lang={lang} showLocation={false} />
 
+<script>
+  import { createLightbox, readItem } from '../scripts/lightbox';
+  const dialog = document.querySelector<HTMLDialogElement>('.shots [data-lb]');
+  if (dialog) {
+    const shots = [...document.querySelectorAll<HTMLButtonElement>('.shots__item')];
+    const lightbox = createLightbox(dialog, (i) => shots[i].focus({ preventScroll: true }));
+    shots.forEach((shot, i) => shot.addEventListener('click', () => lightbox.open(shots.map(readItem), i)));
+  }
+</script>
+
 <style>
-  .tour__media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface-2); }
-  .tour__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  @media (min-width: 900px) { .tour__media { aspect-ratio: auto; align-self: stretch; min-height: clamp(420px, 40vw, 680px); } }
-  .tour__body { display: grid; gap: var(--space-md); justify-items: start; }
-  .facts { display: grid; gap: var(--space-sm); width: 100%; padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
-  .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
-  .facts dt { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-  .facts dt :global(.icon) { color: var(--accent); }
-  .facts dd { margin: 0; color: var(--text-2); }
+  .tour { --edge: max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+  .tour__media { position: relative; height: min(110vw, 620px); overflow: hidden; background: var(--surface-2); }
+  .tour__media[data-tour='tubing'] { --focus-point: 82% 50%; }
+  .tour__media[data-tour='night-walk'] { --focus-point: 50% 52%; }
+  .tour__media > :global(:is(picture, img)) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tour__text { padding: var(--space-md) var(--gutter) var(--space-xl); }
+  .tour h1 { margin-top: var(--space-sm); font-size: clamp(2.75rem, 5.2vw, 4.75rem); line-height: 1.03; }
+  .tour h1 em:not(.river-name) { color: var(--green); }
+  .tour .lead { margin-top: var(--space-md); max-width: 42ch; }
+  .facts { margin-block: var(--space-lg) var(--space-xl); border-top: 1px solid var(--border); }
+  .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 12px; border-bottom: 1px solid var(--border); }
+  .facts dt { font-weight: 600; }
+  .facts dd { margin: 0; text-align: right; }
+  .facts dd :global(.price) { justify-items: end; align-items: flex-end; text-align: right; }
+
+  .expect { display: grid; gap: var(--space-lg); }
+  .expect .prose { max-width: 65ch; }
+
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 12px var(--space-section); }
+  .shots__item { grid-column: span 2; aspect-ratio: 3 / 2; padding: 0; border: 0; overflow: hidden; background: var(--surface-2); cursor: zoom-in; }
+  .shots__item--tall { grid-column: span 1; aspect-ratio: 4 / 5; }
+  .shots__item:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .shots__item :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .shots__item:hover :global(img) { transform: scale(1.03); }
+  }
   .other-title { margin-bottom: var(--space-lg); }
+
+  @media (min-width: 900px) {
+    .tour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+    .tour__text { align-self: center; padding: var(--space-xl) 4.5rem var(--space-xl) var(--edge); }
+    .tour__media { height: auto; min-height: min(760px, calc(100svh - var(--header-h))); }
+    .expect { grid-template-columns: 1fr 1.4fr; gap: 5rem; }
+    .shots { grid-template-columns: 1fr 1.25fr 1fr; grid-auto-flow: dense; }
+    .shots__item { grid-column: 2; min-height: 0; height: 100%; aspect-ratio: auto; }
+    .shots__item:not(.shots__item--tall) { position: relative; }
+    .shots__item:not(.shots__item--tall) :global(img) { position: absolute; inset: 0; }
+    .shots__item--tall { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: 4 / 5; height: auto; }
+    .shots__item--tall ~ .shots__item--tall { grid-column: 3; }
+  }
 </style>

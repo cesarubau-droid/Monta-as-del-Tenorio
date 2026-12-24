@@ -1,6 +1,6 @@
 ---
-import { useT } from '../i18n/ui';
-import { url, type Lang } from '../i18n/routes';
+import Breadcrumb from './Breadcrumb.astro';
+import type { Lang } from '../i18n/routes';
 
 interface Props {
   lang: Lang;
@@ -11,18 +11,10 @@ interface Props {
   photo?: 'cabins' | 'tours' | 'gallery' | 'contact';
 }
 const { lang, title, lead, crumbs = [], photo } = Astro.props;
-const t = useT(lang);
-const trail = [{ label: t.nav.home, href: url(lang, 'home') }, ...crumbs];
 ---
 <section class:list={['page-hero', photo && `page-hero--photo page-hero--${photo}`]}>
   <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        {trail.map((c, i) => (
-          <li>{c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
-        ))}
-      </ol>
-    </nav>
+    <Breadcrumb lang={lang} crumbs={crumbs} />
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     <slot />
