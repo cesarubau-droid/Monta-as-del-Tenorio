@@ -26,12 +26,13 @@ export interface MediaItem {
   optimized?: boolean;
 }
 
-type Ratio = '16:9' | '3:2' | '4:3' | '4:5';
+type Ratio = '16:9' | '3:2' | '4:3' | '4:5' | '9:16';
 const size: Record<Ratio, [number, number]> = {
   '16:9': [1600, 900],
   '3:2': [1200, 800],
   '4:3': [1200, 900],
   '4:5': [1600, 2000],
+  '9:16': [1600, 2844],
 };
 
 function ph(folder: string, id: string, ratio: Ratio, brief: string, en: string, es: string): [string, MediaItem] {
@@ -67,8 +68,8 @@ export const media: Record<string, MediaItem> = Object.fromEntries([
   // ABOUT
   ph('about', 'founders', '4:3', 'Portrait of the founding family at the property', 'the family behind Montañas del Tenorio', 'la familia detrás de Montañas del Tenorio'),
   photo('about', 'lookout', '4:3', 'View from the cabin porch over the pasture and forest', 'Vista desde el corredor de la cabaña hacia el potrero y el bosque'),
-  // RIVER ACCESS (4:5)
-  photo('sections', 'river-access', '4:5', 'Turquoise Río Celeste between the forest and a stony bank', 'El Río Celeste turquesa entre el bosque y una orilla de piedras'),
+  // RIVER ACCESS (9:16) — first frame of public/videos/rio-*.mp4
+  photo('sections', 'river-access', '9:16', 'Turquoise Río Celeste between the forest and a stony bank', 'El Río Celeste turquesa entre el bosque y una orilla de piedras'),
   // CABINS (3:2)
   photo('cabins', 'cabin-rustic', '3:2', 'Wooden porch of the Tenorio Cabin overlooking the garden', 'Corredor de madera de la Cabaña Tenorio con vista al jardín'),
   photo('cabins', 'cabin-semirustic', '3:2', 'Covered terrace of the Colibrí Cabin with armchairs facing the forest', 'Terraza techada de la Cabaña Colibrí con sillones frente al bosque'),
