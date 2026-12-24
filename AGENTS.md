@@ -2,7 +2,7 @@
 
 Negocio familiar de turismo en Río Celeste, Costa Rica: 3 cabañas (Tenorio, Colibrí, Tapir) y 3 tours (tubing, chocolate, caminata nocturna). El sitio es bilingüe (EN en `/`, ES en `/es`) y está orientado a reservas.
 
-Stack: Astro 7, CSS propio, TypeScript, Vercel (`main` = producción), Neon Postgres y Google Sheets. Sin librerías de UI.
+Stack: Astro 7, CSS propio, TypeScript, Cloudflare Workers (`main` = producción), Neon Postgres y avisos por Telegram. Sin librerías de UI.
 
 ## Reglas de trabajo (estrictas)
 
@@ -33,7 +33,7 @@ No hay pruebas ni linter. La verificación mínima de cualquier cambio es que `n
 - `src/i18n/`: `routes.ts` (URLs) y `ui.ts` (textos EN/ES)
 - `src/lib/`: reservas, precios, validación
 - `src/scripts/`: JavaScript del navegador
-- `README.md` documenta el flujo de reservas, Vercel y Google Sheets
+- `README.md` documenta el flujo de reservas, Cloudflare y los avisos por Telegram
 
 ## Convenciones
 

@@ -1,9 +1,10 @@
 /**
- * POST /api/inquiry — reservation & contact requests (Vercel serverless function).
+ * POST /api/inquiry — reservation & contact requests (runs in the Cloudflare Worker).
  * Accepts JSON (fetch from the forms) or form-encoded (no-JS fallback).
  */
 import type { APIRoute } from 'astro';
-import { parseInquiry, makeReference, storeInquiry, reservationWhatsapp, rateLimited, type Fields } from '../../lib/inquiry';
+import { parseInquiry, makeReference, inquiryNotice, reservationWhatsapp, rateLimited, type Fields } from '../../lib/inquiry';
+import { notifyOwners } from '../../lib/telegram';
 
 export const prerender = false;
 
@@ -71,16 +72,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (spam) return isJson ? json({ ok: true, reference, stored: false, whatsappUrl: null }) : back('sent=1');
   if (!data) return isJson ? json({ ok: false, error: 'validation', fields: errors }, 422) : back('error=1');
 
-  const result = await storeInquiry(reference, data);
+  const stored = await notifyOwners(reference, inquiryNotice(reference, data));
   const whatsappUrl = data.type === 'reservation' ? reservationWhatsapp(reference, data) : null;
 
-  // Not stored AND no WhatsApp hand-off → the request would be lost, so report an error.
-  if (!result.stored && !whatsappUrl) {
+  // Not delivered AND no WhatsApp hand-off → the request would be lost, so report an error.
+  if (!stored && !whatsappUrl) {
     return isJson ? json({ ok: false, error: 'storage' }, 503) : back('error=1');
   }
 
   if (!isJson) return whatsappUrl ? Response.redirect(whatsappUrl, 303) : back('sent=1');
-  return json({ ok: true, reference, stored: result.stored, whatsappUrl });
+  return json({ ok: true, reference, stored, whatsappUrl });
 };
 
 export const ALL: APIRoute = () => json({ ok: false, error: 'method_not_allowed' }, 405);

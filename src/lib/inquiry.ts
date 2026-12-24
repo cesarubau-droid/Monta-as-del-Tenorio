@@ -1,11 +1,8 @@
 /**
  * Server-side logic for reservation and contact requests.
  *
- * Flow (MVP, per documentation):
- *   Form → this API → Google Sheets (Apps Script webhook) → WhatsApp → PayPal 30% deposit
- *
- * The storage step is isolated in `storeInquiry()` so it can later be replaced
- * by a real booking/availability system without touching the forms.
+ * Flow: form → API → Telegram notice to the owners → they contact the customer.
+ * WhatsApp is optional for the customer; the 30% deposit is paid with PayPal.
  */
 import { cabins, tours } from '../data/offer';
 import { whatsappUrl } from '../data/site';
@@ -43,6 +40,7 @@ export interface Contact {
   lang: Lang;
   name: string;
   email: string;
+  phone: string;
   message: string;
 }
 
@@ -65,14 +63,16 @@ export function parseInquiry(raw: Fields): { data?: Reservation | Contact; error
   else if (!EMAIL_RE.test(email)) errors.email = 'email';
   if (!consent) errors.consent = 'consent';
 
+  const phone = str(raw.phone, 40);
+  const digits = phone.replace(/\D/g, '');
+
   if (type === 'contact') {
     const message = str(raw.message, 2000);
     if (message.length < 2) errors.message = 'required';
-    return { data: Object.keys(errors).length ? undefined : { type, lang, name, email, message }, errors, spam };
+    if (phone && (digits.length < 7 || digits.length > 15 || /[^\d\s+()\-.]/.test(phone))) errors.phone = 'phone';
+    return { data: Object.keys(errors).length ? undefined : { type, lang, name, email, phone, message }, errors, spam };
   }
 
-  const phone = str(raw.phone, 40);
-  const digits = phone.replace(/\D/g, '');
   if (!phone) errors.phone = 'required';
   else if (digits.length < 7 || digits.length > 15 || /[^\d\s+()\-.]/.test(phone)) errors.phone = 'phone';
 
@@ -139,46 +139,33 @@ export function makeReference(): string {
   return `MT-${d}-${rand}`;
 }
 
-/** Prevents spreadsheet formula injection (=, +, -, @ at the start of a cell). */
-function cell(v: unknown): string | number | boolean {
-  if (typeof v === 'number' || typeof v === 'boolean') return v;
-  const s = Array.isArray(v) ? v.join(', ') : String(v ?? '');
-  return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+/** Notice for the owners, in Spanish. */
+export function inquiryNotice(ref: string, d: Reservation | Contact): string[] {
+  const lines = [
+    d.type === 'contact' ? '✉️ Nuevo mensaje de contacto' : '🏡 Nueva solicitud de reserva',
+    `Referencia: ${ref}`,
+    ...customerNotice(d),
+  ];
+  if (d.type === 'reservation') {
+    lines.push(
+      `Fechas: ${d.checkIn}${d.checkOut ? ` → ${d.checkOut}` : ''}`,
+      `Personas: ${d.adults} adultos, ${d.children} niños`,
+      `Cabaña: ${d.cabin}`,
+      `Tours: ${d.tours.join(', ') || 'ninguno'}`,
+    );
+  }
+  return d.message ? [...lines, '', d.message] : lines;
 }
 
-export interface StoreResult { stored: boolean; reason?: string }
-
-/** Sends the inquiry to Google Sheets through an Apps Script web app. */
-export async function storeInquiry(ref: string, data: Reservation | Contact): Promise<StoreResult> {
-  const endpoint = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
-  const secret = process.env.GOOGLE_SHEETS_WEBHOOK_SECRET ?? '';
-  if (!endpoint) {
-    console.warn('[inquiry] GOOGLE_SHEETS_WEBHOOK_URL not configured — request not stored', ref);
-    return { stored: false, reason: 'not_configured' };
-  }
-  const row: Record<string, unknown> = { reference: ref, createdAt: new Date().toISOString() };
-  for (const [k, v] of Object.entries(data)) row[k] = cell(v);
-
-  const ctrl = new AbortController();
-  const timeout = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Apps Script: avoids CORS preflight quirks
-      body: JSON.stringify({ secret, sheet: data.type === 'contact' ? 'Contacts' : 'Reservations', row }),
-      redirect: 'follow',
-      signal: ctrl.signal,
-    });
-    const body = await res.text();
-    const ok = res.ok && /"ok"\s*:\s*true/.test(body);
-    if (!ok) console.error('[inquiry] Sheets webhook error', res.status, body.slice(0, 200));
-    return ok ? { stored: true } : { stored: false, reason: 'webhook_error' };
-  } catch (err) {
-    console.error('[inquiry] Sheets webhook failed', (err as Error).message);
-    return { stored: false, reason: 'webhook_unreachable' };
-  } finally {
-    clearTimeout(timeout);
-  }
+/** How to reach the customer, shared by every notice. */
+export function customerNotice(c: { lang: Lang; name: string; email: string; phone: string; country?: string }): string[] {
+  return [
+    `Nombre: ${c.name}`,
+    c.phone && `Teléfono: ${c.phone}`,
+    `Correo: ${c.email}`,
+    c.country && `País: ${c.country}`,
+    `Idioma: ${c.lang === 'es' ? 'español' : 'inglés'}`,
+  ].filter((l): l is string => Boolean(l));
 }
 
 const plural = (n: number, [one, many]: string[]) => (n === 1 ? one : many);
@@ -209,7 +196,7 @@ export function reservationWhatsapp(ref: string, r: Reservation): string | null 
 }
 
 /* Best-effort rate limit per serverless instance (5 requests / 10 min / IP).
- * For stronger protection use Vercel Firewall rate limiting or Cloudflare Turnstile. */
+ * For stronger protection use Cloudflare rate limiting rules or Turnstile. */
 const WINDOW = 600_000;
 const MAX_IPS = 5000;
 const hits = new Map<string, number[]>();

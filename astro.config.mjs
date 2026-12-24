@@ -1,19 +1,17 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 
 // Canonical site URL. Set PUBLIC_SITE_URL once the custom domain is live.
-const site =
-  process.env.PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:4321');
+const site = process.env.PUBLIC_SITE_URL || 'http://localhost:4321';
 
 export default defineConfig({
   site,
   output: 'static',
-  adapter: vercel(),
+  adapter: cloudflare({ prerenderEnvironment: 'node', imageService: 'compile' }),
+  // The site keeps no server sessions, so no KV namespace is created on Cloudflare.
+  session: false,
   // Every URL ends in "/" so canonical, hreflang and sitemap agree.
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },

@@ -3,7 +3,7 @@
  *
  * Everything that is NOT defined in the official documentation (phone, email,
  * social URLs, prices…) comes from environment variables so it can be set in
- * Vercel without touching code. Empty values degrade gracefully: the related
+ * Cloudflare without touching code. Empty values degrade gracefully: the related
  * button or link is hidden or falls back to the contact page.
  *
  * PUBLIC_* variables are inlined at build time → redeploy after changing them.
