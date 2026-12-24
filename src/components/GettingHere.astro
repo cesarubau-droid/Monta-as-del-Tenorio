@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { useT, fmt } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { lat, lng } = site.coords;
+const mapHref = site.mapsUrl ?? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+const mapSrc = `https://maps.google.com/maps?q=${lat},${lng}+(${encodeURIComponent(site.name)})&z=11&hl=${lang}&output=embed`;
+const airports = [
+  { name: t.gettingHere.lir, km: site.travel.lirKm, hours: site.travel.lirHours, origin: 'Liberia International Airport LIR' },
+  { name: t.gettingHere.sjo, km: site.travel.sjoKm, hours: site.travel.sjoHours, origin: 'Juan Santamaria International Airport SJO' },
+].map((a) => ({ ...a, route: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a.origin)}&destination=${lat},${lng}&travelmode=driving` }));
+---
+<section class="section section--surface" id="location" aria-labelledby="here-title">
+  <div class="container here">
+    <div>
+      <h2 id="here-title">{t.gettingHere.title}</h2>
+      <ul class="here__facts" role="list">
+        <li><Icon name="pin" size={28} /><div><strong>{t.gettingHere.place}</strong>{t.gettingHere.placeText}</div></li>
+        <li><Icon name="car" size={28} /><div><strong>{t.gettingHere.car}</strong>{t.gettingHere.carText}</div></li>
+      </ul>
+      <a class="btn btn--lg" href={mapHref} target="_blank" rel="noopener noreferrer" data-track="map_click">
+        <Icon name="pin" />{t.contact.openMap}<span class="sr-only"> {t.newTab}</span>
+      </a>
+    </div>
+    <iframe class="here__map" src={mapSrc} title={`${t.gettingHere.title} — Google Maps`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <div class="container air">
+    <h3>{t.gettingHere.airportsTitle}</h3>
+    <ul class="air__list" role="list">
+      {airports.map((a) => (
+        <li>
+          <span class="air__name"><Icon name="plane" />{a.name}</span>
+          <strong>{fmt(t.gettingHere.km, { n: a.km })}</strong>
+          <span>{fmt(t.gettingHere.drive, { n: a.hours })}</span>
+          <a href={a.route} target="_blank" rel="noopener noreferrer" data-track="map_click">{t.gettingHere.route}<span class="sr-only">: {a.name} {t.newTab}</span><Icon name="arrow" size={18} /></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .here { display: grid; gap: var(--space-2xl); }
+  .here h2 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 1.02; }
+  .here__facts { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); padding: 0; list-style: none; }
+  .here__facts li { display: grid; grid-template-columns: 28px 1fr; gap: 16px; }
+  .here__facts :global(svg) { margin-top: 2px; color: var(--gold); }
+  .here__facts strong { display: block; font-family: var(--font-serif); font-size: 1.375rem; font-weight: 400; line-height: 1.35; color: var(--olive); }
+  .here .btn { margin-top: var(--space-xl); }
+  .here__map { display: block; width: 100%; height: 420px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); }
+
+  .air { margin-top: var(--space-3xl); }
+  .air h3 { font-size: var(--fs-h3); }
+  .air__list { display: grid; gap: var(--space-xl); margin-top: var(--space-lg); padding: 0; list-style: none; }
+  .air__list li { display: grid; justify-items: start; gap: 4px; padding-top: var(--space-lg); border-top: 1px solid var(--gold); }
+  .air__name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .air__name :global(svg) { color: var(--gold); }
+  .air__list strong { font-family: var(--font-serif); font-size: clamp(2.25rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.15; color: var(--olive); }
+  .air__list a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+
+  @media (min-width: 900px) {
+    .air__list { grid-template-columns: 1fr 1fr; gap: var(--space-3xl); }
+    .here { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--space-3xl); }
+    .here__map { height: 560px; }
+  }
+</style>

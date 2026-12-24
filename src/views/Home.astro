@@ -1,18 +1,16 @@
 ---
 import Hero from '../components/Hero.astro';
-import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import SectionHead from '../components/Sections.astro';
 import RiverAccess from '../components/RiverAccess.astro';
+import GettingHere from '../components/GettingHere.astro';
 import CabinCard from '../components/CabinCard.astro';
 import TourCard from '../components/TourCard.astro';
 import GalleryTabs from '../components/GalleryTabs.astro';
 import Trust from '../components/Trust.astro';
-import FaqList from '../components/FaqList.astro';
 import ContactCta from '../components/ContactCta.astro';
 import Divider from '../components/Divider.astro';
 import { cabins, tours } from '../data/offer';
-import { faqs, sustainability } from '../data/content';
 import { useT } from '../i18n/ui';
 import { url, type Lang } from '../i18n/routes';
 
@@ -65,6 +63,8 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   </div>
 </section>
 
+<Divider kind="mariposas" />
+
 <!-- Reviews: social proof while the visitor is deciding -->
 <Trust lang={lang} />
 
@@ -81,54 +81,9 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
 
 <Divider kind="ranas" />
 
-<!-- About / story, with sustainability folded in -->
-<section class="section section--surface" aria-labelledby="about-title">
-  <div class="container split split--bleed">
-    <div class="about__media reveal">
-      <Photo id="founders" lang={lang} sizes="(min-width: 900px) 50vw, 100vw" />
-    </div>
-    <div class="reveal">
-      <h2 id="about-title">{t.about.title}</h2>
-      <div class="prose about__body">
-        {t.about.body.map((p) => <p>{p}</p>)}
-      </div>
-      <h3 class="about__sus-title">{t.sustainability.title}</h3>
-      <ul class="about__sus" role="list">
-        {sustainability.map((s) => (
-          <li>
-            <a href={`${url(lang, 'sustainability')}#${s.id}`}>
-              <Icon name={s.icon as 'leaf'} size={18} />{s.title[lang]}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a href={url(lang, 'story')} class="btn btn--outline about__link">{t.about.link}<Icon name="arrow" size={18} /></a>
-    </div>
-  </div>
-</section>
+<GettingHere lang={lang} />
 
-<!-- FAQ: a compact bar the visitor opens only if they want to -->
-<section class="faq-bar section--surface" aria-labelledby="faq-title">
-  <div class="container">
-    <details class="faq-bar__box">
-      <summary class="faq-bar__sum">
-        <span>
-          <h2 id="faq-title" class="faq-bar__title">{t.faq.title}</h2>
-          <span class="faq-bar__hint">{t.faq.hint}</span>
-        </span>
-        <span class="faq-bar__chev"><Icon name="chevron" size={22} /></span>
-      </summary>
-      <div class="faq-bar__body">
-        <FaqList items={faqs.filter((f) => f.home)} lang={lang} />
-        <div class="section-foot"><a class="btn btn--outline" href={url(lang, 'faq')}>{t.faq.viewAll}</a></div>
-      </div>
-    </details>
-  </div>
-</section>
-
-<Divider kind="mariposas" />
-
-<ContactCta lang={lang} />
+<ContactCta lang={lang} showLocation={false} />
 
 <style>
   .strip { padding-block: var(--space-2xl); }
@@ -139,42 +94,4 @@ const highlightIcons = ['eye', 'lookout', 'leaf', 'compass'] as const;
   .strip__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--card-bg); color: var(--accent); }
   .strip__title { display: block; font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
   .strip__text { display: block; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-2); margin-top: 2px; }
-
-  .about__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
-  .about__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  @media (min-width: 900px) { .about__media { aspect-ratio: auto; align-self: stretch; min-height: clamp(420px, 40vw, 680px); } }
-  .about__body { margin-top: var(--space-md); }
-  .about__sus-title { font-size: var(--fs-h4); font-family: var(--font-sans); font-weight: 600; margin-top: var(--space-xl); }
-  .about__sus { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin-top: var(--space-sm); }
-  .about__sus a {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px;
-    font-size: var(--fs-sm); color: var(--text); background: var(--card-bg);
-    border: 1px solid var(--border); border-radius: var(--radius-pill);
-  }
-  .about__sus a:hover { text-decoration: none; border-color: var(--accent); }
-  .about__sus :global(svg) { color: var(--accent); }
-  .about__link { margin-top: var(--space-lg); }
-
-  .faq-bar { padding-block: var(--space-2xl); }
-  .faq-bar__box { interpolate-size: allow-keywords; }
-  .faq-bar__sum {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
-    min-height: 72px; padding: var(--space-md) 0; cursor: pointer; list-style: none;
-  }
-  .faq-bar__sum::-webkit-details-marker { display: none; }
-  .faq-bar__title { font-size: var(--fs-h3); }
-  .faq-bar__hint { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--text-2); }
-  .faq-bar__chev {
-    flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid var(--border); background: var(--card-bg); color: var(--accent);
-    transition: transform 200ms var(--ease), background-color 200ms ease;
-  }
-  .faq-bar__sum:hover .faq-bar__chev { background: var(--surface-2); }
-  .faq-bar__box[open] .faq-bar__chev { transform: rotate(180deg); }
-  .faq-bar__body { padding: var(--space-sm) 0 var(--space-xl); }
-  .faq-bar__box::details-content {
-    block-size: 0; overflow: clip;
-    transition: block-size 260ms var(--ease-out), content-visibility 260ms allow-discrete;
-  }
-  .faq-bar__box[open]::details-content { block-size: auto; }
 </style>

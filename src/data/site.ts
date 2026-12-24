@@ -21,6 +21,7 @@ export const site = {
   region: { en: 'Río Celeste · Tenorio Volcano, Costa Rica', es: 'Río Celeste · Volcán Tenorio, Costa Rica' },
   whatsappNumber,
   email: clean(env.PUBLIC_CONTACT_EMAIL),
+  coords: { lat: 10.7195503, lng: -84.9444234 },
   mapsUrl: clean(env.PUBLIC_MAPS_URL),
   /** Google Maps embed URL (Share → Embed a map → src value). Optional. */
   mapsEmbedUrl: clean(env.PUBLIC_MAPS_EMBED_URL),
@@ -37,7 +38,7 @@ export const site = {
   depositPercent: 30,
   ga4Id: clean(env.PUBLIC_GA4_ID),
   /** Travel facts from the documentation. */
-  travel: { sjoHours: 4, lirHours: 3 },
+  travel: { sjoHours: 4, lirHours: 2, sjoKm: 170, lirKm: 100 },
 } as const;
 
 /** Builds a wa.me link. Returns null when no number is configured. */
