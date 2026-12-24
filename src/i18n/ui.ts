@@ -44,6 +44,17 @@ const en = {
     ],
     link: 'Read our story',
   },
+  river: {
+    title: 'Walk from your cabin to Río Celeste',
+    titleAccent: 'Río Celeste',
+    lead: 'A trail within our property takes you to the riverbank. Access is private and included with your stay.',
+    steps: [
+      { title: 'Leave your cabin', text: 'No car needed.' },
+      { title: 'Follow the trail', text: 'About 5 minutes on foot, among trees and birds.' },
+      { title: 'You are at the river', text: 'Turquoise water, stones and forest.' },
+    ],
+    cta: 'Reserve my stay',
+  },
   highlights: {
     title: 'What makes this place special',
     items: [
@@ -423,6 +434,17 @@ const es: Dict = {
       'Somos una familia, no una cadena hotelera. Cuidamos tres cabañas, un mirador dentro de la propiedad y un acceso privado al Río Celeste, y estamos aquí para ayudarte a planear una estadía que se sienta tuya.',
     ],
     link: 'Conoce nuestra historia',
+  },
+  river: {
+    title: 'Llega caminando hasta el Río Celeste',
+    titleAccent: 'Río Celeste',
+    lead: 'Un sendero dentro de nuestra propiedad te lleva hasta la orilla. Es un acceso privado, incluido en tu estadía.',
+    steps: [
+      { title: 'Sales de tu cabaña', text: 'Sin carro.' },
+      { title: 'Sigues el sendero', text: 'Unos 5 minutos a pie, entre árboles y aves.' },
+      { title: 'Ya estás en el río', text: 'Agua turquesa, piedras y bosque.' },
+    ],
+    cta: 'Reservar mi estadía',
   },
   highlights: {
     title: 'Lo que hace especial este lugar',

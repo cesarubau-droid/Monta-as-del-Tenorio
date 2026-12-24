@@ -1,0 +1,58 @@
+---
+import Photo from './Photo.astro';
+import { useT } from '../i18n/ui';
+import { url, type Lang } from '../i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const [before, after] = t.river.title.split(t.river.titleAccent);
+---
+<section class="river" id="river" aria-labelledby="river-title">
+  <div class="river__media">
+    <Photo id="river-access" lang={lang} sizes="(min-width: 900px) 48vw, 100vw" class="river__main" />
+    <Photo id="river-3" lang={lang} sizes="250px" class="river__inset" />
+  </div>
+  <div class="river__text">
+    <h2 id="river-title">{before}<em>{t.river.titleAccent}</em>{after}</h2>
+    <p class="lead">{t.river.lead}</p>
+    <ol class="river__walk" role="list">
+      {t.river.steps.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}
+    </ol>
+    <a class="btn btn--lg" href={url(lang, 'reserve')} data-track="reservation_start" data-track-location="river_section">{t.river.cta}</a>
+  </div>
+</section>
+
+<style>
+  .river { --edge: max(var(--gutter), calc((100vw - var(--container)) / 2)); padding-block: var(--space-section); }
+  .river__media { position: relative; margin-bottom: 5rem; }
+  .river__media :global(.river__main) { width: 100%; height: min(120vw, 620px); object-fit: cover; }
+  .river__media :global(.river__inset) {
+    position: absolute; right: var(--gutter); bottom: -3.5rem; width: 40%; max-width: 250px;
+    aspect-ratio: 1; object-fit: cover; border: 8px solid var(--cream);
+  }
+  .river__text { padding-inline: var(--gutter); }
+  .river h2 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 1.02; }
+  .river h2 em { color: var(--green); }
+  .river .lead { margin-top: var(--space-lg); max-width: 44ch; }
+  .river .btn { margin-top: var(--space-2xl); }
+
+  .river__walk { max-width: 440px; margin-top: var(--space-2xl); }
+  .river__walk li { position: relative; padding: 0 0 var(--space-xl) 40px; }
+  .river__walk li::before {
+    content: ''; position: absolute; left: 4px; top: 9px; width: 13px; height: 13px;
+    border: 2px solid var(--gold); border-radius: 50%;
+  }
+  .river__walk li:not(:last-child)::after { content: ''; position: absolute; left: 10px; top: 28px; bottom: -5px; border-left: 2px dotted var(--gold); }
+  .river__walk li:last-child { padding-bottom: 0; }
+  .river__walk li:last-child::before { background: var(--olive); border-color: var(--olive); }
+  .river__walk strong { display: block; font-family: var(--font-serif); font-size: 1.375rem; font-weight: 400; line-height: 1.35; color: var(--olive); }
+
+  @media (min-width: 900px) {
+    .river { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+    .river__media { order: 2; margin: 0; min-height: 760px; }
+    .river__media :global(.river__main) { position: absolute; inset: 0; height: 100%; }
+    .river__media :global(.river__inset) { right: auto; left: -72px; bottom: 56px; width: 250px; }
+    .river__text { align-self: center; padding: var(--space-lg) 5rem var(--space-lg) var(--edge); }
+  }
+</style>
