@@ -18,7 +18,7 @@ Guía paso a paso para pasar el sitio a Cloudflare sin quedarse sin página. Ver
 4. Cloudflare detecta que el proyecto usa `cf` y propone los comandos. Revisa que queden así:
    - **Build command:** `npm run build` (no `npx cf build`: el nuestro también genera imágenes y encabezados).
    - **Deploy command:** `npx cf deploy --prebuilt`
-   - **Preview command** (otras ramas): `npx cf previews deploy --prebuilt`
+   - **Preview command** (otras ramas): `npx cf previews deploy` (sin `--prebuilt`: `cf` compila en modo de prueba)
 5. Activa **Builds for non-production branches**, para que cada PR tenga su versión de prueba.
 
 ## 2. Variables para compilar
