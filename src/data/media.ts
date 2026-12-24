@@ -26,8 +26,9 @@ export interface MediaItem {
   optimized?: boolean;
 }
 
-type Ratio = '16:9' | '3:2' | '4:3' | '4:5' | '9:16';
+type Ratio = '1:1' | '16:9' | '3:2' | '4:3' | '4:5' | '9:16';
 const size: Record<Ratio, [number, number]> = {
+  '1:1': [1600, 1600],
   '16:9': [1600, 900],
   '3:2': [1200, 800],
   '4:3': [1200, 900],
@@ -92,7 +93,7 @@ export const media: Record<string, MediaItem> = Object.fromEntries([
   photo('cabins', 'tapir-balcony', '4:5', 'Rocking chairs on the Tapir Cabin balcony facing the forest', 'Mecedoras en el balcón de la Cabaña Tapir frente al bosque'),
   // TOURS (3:2)
   photo('tours', 'tour-tubing', '3:2', 'A group getting ready for tubing in the turquoise water of Río Celeste', 'Un grupo listo para el tubing en el agua turquesa del Río Celeste'),
-  ph('tours', 'tour-chocolate', '3:2', 'Hands with cacao pods / chocolate making', 'cacao and chocolate', 'cacao y chocolate'),
+  photo('tours', 'tour-chocolate', '3:2', 'Freshly picked yellow and red cacao pods', 'Mazorcas de cacao amarillas y rojas recién cosechadas'),
   photo('tours', 'tour-night-walk', '3:2', 'Frog on a leaf lit by a flashlight during the night walk', 'Rana sobre una hoja iluminada con linterna durante la caminata nocturna'),
   // TOUR PAGES — *-video is the first frame of the matching file in public/videos
   photo('tours', 'tubing-video', '4:3', 'Three guests in helmets float down Río Celeste on red tubes', 'Tres huéspedes con casco bajan el Río Celeste en boyas rojas'),
@@ -100,6 +101,11 @@ export const media: Record<string, MediaItem> = Object.fromEntries([
   photo('tours', 'tubing-2', '4:5', 'Red tubes at the edge of Río Celeste seen from above', 'Boyas rojas a la orilla del Río Celeste vistas desde arriba'),
   photo('tours', 'tubing-3', '3:2', 'Red tubes passing rocks and white water', 'Boyas rojas pasando entre piedras y espuma'),
   photo('tours', 'tubing-4', '3:2', 'A calm stretch of Río Celeste under the forest', 'Un tramo tranquilo del Río Celeste bajo el bosque'),
+  photo('tours', 'chocolate-cover', '1:1', 'Freshly picked yellow and red cacao pods', 'Mazorcas de cacao amarillas y rojas recién cosechadas'),
+  photo('tours', 'chocolate-1', '4:5', 'A hand grinding cacao on a stone, next to a gourd with cacao nibs', 'Una mano muele cacao en piedra junto a una jícara con cacao quebrado'),
+  photo('tours', 'chocolate-2', '4:5', 'Visitors looking closely at a cacao tree', 'Visitantes observan de cerca un árbol de cacao'),
+  photo('tours', 'chocolate-3', '3:2', 'Cacao flower growing straight from the trunk', 'Flor de cacao que nace directo del tronco'),
+  photo('tours', 'chocolate-4', '3:2', 'Group sitting in a circle on a wooden deck during the tour', 'Grupo sentado en círculo sobre un piso de madera durante el tour'),
   photo('tours', 'night-video', '9:16', 'Small yellow and orange frog on a leaf at night', 'Ranita amarilla y naranja sobre una hoja de noche'),
   photo('tours', 'night-tour-1', '4:5', 'Red-eyed tree frog with blue sides on a palm at night', 'Rana de ojos rojos y costados azules sobre una palma de noche'),
   photo('tours', 'night-tour-2', '4:5', 'Yellow bird sleeping on a branch', 'Pájaro amarillo durmiendo en una rama'),

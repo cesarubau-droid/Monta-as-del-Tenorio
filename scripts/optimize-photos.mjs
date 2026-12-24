@@ -23,7 +23,7 @@ const OUT = path.resolve('public/images');
 
 // Find the folder + ratio for each id by reading the provisional SVG location.
 const registry = await readFile(path.resolve('src/data/media.ts'), 'utf8');
-const ratios = { '16:9': 16 / 9, '3:2': 3 / 2, '4:3': 4 / 3, '4:5': 4 / 5, '9:16': 9 / 16 };
+const ratios = { '1:1': 1, '16:9': 16 / 9, '3:2': 3 / 2, '4:3': 4 / 3, '4:5': 4 / 5, '9:16': 9 / 16 };
 // Crop anchor per photo when the automatic one ('attention') cuts off the subject:
 // a sharp gravity ('bottom', 'centre'…) or a focus point { x, y } as fractions of the photo.
 const POSITION = {
@@ -39,6 +39,11 @@ const POSITION = {
   'tapir-bathroom': { x: 0.5, y: 0.43 },
   'tapir-birdwatching': { x: 0.5, y: 0.56 },
   'tapir-balcony': { x: 0.5, y: 0.52 },
+  'tour-chocolate': { x: 0.5, y: 0.45 },
+  'chocolate-1': { x: 0.5, y: 0.55 },
+  'chocolate-2': { x: 0.5, y: 0.45 },
+  'chocolate-3': { x: 0.5, y: 0.51 },
+  'chocolate-4': { x: 0.5, y: 0.6 },
   'tubing-1': { x: 0.5, y: 0.55 },
   'tubing-2': { x: 0.5, y: 0.6 },
   'tubing-3': { x: 0.5, y: 0.6 },
