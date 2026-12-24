@@ -73,7 +73,7 @@ export const media: Record<string, MediaItem> = Object.fromEntries([
   // CABINS (3:2)
   photo('cabins', 'cabin-rustic', '3:2', 'Wooden porch of the Tenorio Cabin overlooking the garden', 'Corredor de madera de la Cabaña Tenorio con vista al jardín'),
   photo('cabins', 'cabin-semirustic', '3:2', 'Covered terrace of the Colibrí Cabin with armchairs facing the forest', 'Terraza techada de la Cabaña Colibrí con sillones frente al bosque'),
-  ph('cabins', 'cabin-accessible', '3:2', 'Tapir Cabin — accessible (Ley 7600), forest view for birdwatching', 'the Tapir Cabin and its forest view', 'la Cabaña Tapir y su vista al bosque'),
+  photo('cabins', 'cabin-accessible', '3:2', 'Tapir Cabin bedroom with a double bed, a green sofa bed and an accessible door', 'Habitación de la Cabaña Tapir con cama matrimonial, sofá cama verde y puerta accesible'),
   photo('cabins', 'tenorio-kitchen', '3:2', 'Tenorio Cabin kitchen with gas stove and wooden cupboard', 'Cocina de la Cabaña Tenorio con cocina de gas y alacena de madera'),
   photo('cabins', 'tenorio-lounge', '3:2', 'Tenorio Cabin lounge with wicker sofas and green curtains', 'Sala de la Cabaña Tenorio con sillones de mimbre y cortinas verdes'),
   photo('cabins', 'tenorio-terrace', '3:2', 'Covered terrace of the Tenorio Cabin with wooden tables', 'Terraza techada de la Cabaña Tenorio con mesas de madera'),
@@ -86,9 +86,10 @@ export const media: Record<string, MediaItem> = Object.fromEntries([
   photo('cabins', 'colibri-terrace', '3:2', 'Colibrí Cabin terrace with a dining table and armchairs', 'Terraza de la Cabaña Colibrí con mesa de comedor y sillones'),
   photo('cabins', 'colibri-bathroom', '3:2', 'Colibrí Cabin bathroom', 'Baño de la Cabaña Colibrí'),
   photo('cabins', 'colibri-kitchen', '3:2', 'Colibrí Cabin kitchen and living area with fridge', 'Cocina y sala de la Cabaña Colibrí con refrigeradora'),
-  ph('cabins', 'tapir-bedroom', '3:2', 'Tapir — double bed and sofa bed', 'the bedroom of the Tapir Cabin', 'la habitación de la Cabaña Tapir'),
-  ph('cabins', 'tapir-bathroom', '3:2', 'Tapir — bathroom', 'the bathroom of the Tapir Cabin', 'el baño de la Cabaña Tapir'),
-  ph('cabins', 'tapir-birdwatching', '3:2', 'Tapir — forest view for birdwatching', 'the forest view from the Tapir Cabin', 'la vista al bosque desde la Cabaña Tapir'),
+  photo('cabins', 'tapir-bedroom', '3:2', 'Green sofa bed in the Tapir Cabin beside the sliding door to the balcony', 'Sofá cama verde de la Cabaña Tapir junto a la puerta corrediza del balcón'),
+  photo('cabins', 'tapir-bathroom', '3:2', 'Tapir Cabin bathroom with a wide shower and grab bars', 'Baño de la Cabaña Tapir con ducha amplia y barras de apoyo'),
+  photo('cabins', 'tapir-birdwatching', '3:2', 'Rocking chairs on the Tapir Cabin balcony facing the forest', 'Mecedoras en el balcón de la Cabaña Tapir frente al bosque'),
+  photo('cabins', 'tapir-balcony', '4:5', 'Rocking chairs on the Tapir Cabin balcony facing the forest', 'Mecedoras en el balcón de la Cabaña Tapir frente al bosque'),
   // TOURS (3:2)
   photo('tours', 'tour-tubing', '3:2', 'A group getting ready for tubing in the turquoise water of Río Celeste', 'Un grupo listo para el tubing en el agua turquesa del Río Celeste'),
   ph('tours', 'tour-chocolate', '3:2', 'Hands with cacao pods / chocolate making', 'cacao and chocolate', 'cacao y chocolate'),
@@ -142,10 +143,10 @@ export const cabinGalleries: Record<string, { id: string; caption: L }[]> = {
     { id: 'colibri-terrace', caption: { en: 'Terrace facing the forest', es: 'Terraza frente al bosque' } },
   ],
   tapir: [
-    { id: 'cabin-accessible', caption: { en: 'Exterior', es: 'Exterior' } },
-    { id: 'tapir-bedroom', caption: { en: 'Double bed and sofa bed', es: 'Cama matrimonial y sofá cama' } },
-    { id: 'tapir-bathroom', caption: { en: 'Bathroom', es: 'Baño' } },
-    { id: 'tapir-birdwatching', caption: { en: 'Forest view for birdwatching', es: 'Vista al bosque para observar aves' } },
+    { id: 'tapir-birdwatching', caption: { en: 'Balcony facing the forest, for birdwatching', es: 'Balcón frente al bosque, para observar aves' } },
+    { id: 'cabin-accessible', caption: { en: 'Bedroom: double bed and sofa bed', es: 'Habitación: cama matrimonial y sofá cama' } },
+    { id: 'tapir-bedroom', caption: { en: 'Sofa bed and way out to the balcony', es: 'Sofá cama y salida al balcón' } },
+    { id: 'tapir-bathroom', caption: { en: 'Accessible bathroom', es: 'Baño accesible' } },
   ],
 };
 

@@ -34,6 +34,11 @@ const POSITION = {
   'night-1': { x: 0.5, y: 0.5 },
   'night-2': { x: 0.55, y: 0.5 },
   'night-4': { x: 0.5, y: 0.55 },
+  'cabin-accessible': { x: 0.5, y: 0.55 },
+  'tapir-bedroom': { x: 0.5, y: 0.5 },
+  'tapir-bathroom': { x: 0.5, y: 0.43 },
+  'tapir-birdwatching': { x: 0.5, y: 0.56 },
+  'tapir-balcony': { x: 0.5, y: 0.52 },
 };
 
 /** Crops the largest box of `ratio` centred on the focus point (clamped to the image). */
