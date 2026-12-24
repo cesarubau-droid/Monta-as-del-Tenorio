@@ -36,7 +36,7 @@ Worker → **Settings → Build → Variables and secrets**. Se usan al armar la
 
 Worker → **Settings → Variables and Secrets → Add**, tipo **Secret**. Se usan cuando el sitio responde (reservas, panel, formularios):
 
-`DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `TELEGRAM_RESERVAS_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
+`DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `TELEGRAM_RESERVAS_BOT_TOKEN`, `TELEGRAM_CHAT_RESERVAS_ID`
 
 Si `ADMIN_SESSION_SECRET` no existía en Vercel, crea una cadena aleatoria larga. Las dos de Telegram se obtienen como explica el README ("Avisos por Telegram").
 
