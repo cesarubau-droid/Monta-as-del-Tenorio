@@ -77,7 +77,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     '',
     ...cartLines(priced, 'es'),
     ...(customer.message ? ['', customer.message] : []),
-    ...(stored ? [] : ['', '⚠️ No se guardó en el panel: anótala a mano.']),
+    '',
+    stored ? `Ver en el panel: ${new URL('/admin/', request.url)}` : '⚠️ No se guardó en el panel: anótala a mano.',
   ]);
   stored ||= notified;
 
