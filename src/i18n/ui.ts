@@ -54,6 +54,10 @@ const en = {
       { title: 'You are at the river', text: 'Turquoise water, stones and forest.' },
     ],
     cta: 'Reserve my stay',
+    play: 'Play video',
+    pause: 'Pause video',
+    soundOn: 'Turn sound on',
+    soundOff: 'Turn sound off',
   },
   gettingHere: {
     title: 'Getting here',
@@ -456,6 +460,10 @@ const es: Dict = {
       { title: 'Ya estás en el río', text: 'Agua turquesa, piedras y bosque.' },
     ],
     cta: 'Reservar mi estadía',
+    play: 'Reproducir video',
+    pause: 'Pausar video',
+    soundOn: 'Activar sonido',
+    soundOff: 'Quitar sonido',
   },
   gettingHere: {
     title: 'Cómo llegar',
