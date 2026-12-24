@@ -108,7 +108,7 @@ export const cabins: Cabin[] = [
   },
   {
     slug: 'tapir',
-    image: 'cabin-accessible',
+    image: 'tapir-balcony',
     name: { en: 'Tapir Cabin', es: 'Cabaña Tapir' },
     capacity: 2,
     capacityNote: { en: '+ sofa bed (possible 3rd guest)', es: '+ sofá cama (posible 3.ª persona)' },
