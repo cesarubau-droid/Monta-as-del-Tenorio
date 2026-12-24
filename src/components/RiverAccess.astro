@@ -1,6 +1,5 @@
 ---
-import Icon from './Icon.astro';
-import Photo from './Photo.astro';
+import AutoVideo from './AutoVideo.astro';
 import { useT } from '../i18n/ui';
 import { url, type Lang } from '../i18n/routes';
 
@@ -11,15 +10,10 @@ const [before, after] = t.river.title.split(t.river.titleAccent);
 ---
 <section class="river" id="river" aria-labelledby="river-title">
   <div class="river__media">
-    <Photo id="river-access" lang={lang} sizes="(min-width: 900px) 48vw, 100vw" class="river__main" />
-    <video class="river__main river__video" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-    <div class="river__controls" hidden>
-      <button type="button" data-play aria-label={t.river.play} data-on={t.river.pause} data-off={t.river.play}><Icon name="play" /><Icon name="pause" /></button>
-      <button type="button" data-sound aria-label={t.river.soundOn} data-on={t.river.soundOff} data-off={t.river.soundOn}><Icon name="muted" /><Icon name="sound" /></button>
-    </div>
+    <AutoVideo lang={lang} poster="river-access" small="/videos/rio-1080.mp4" large="/videos/rio-1440.mp4" sound />
   </div>
   <div class="river__text">
-    <h2 id="river-title">{before}<em>{t.river.titleAccent}</em>{after}</h2>
+    <h2 id="river-title">{before}<em class="river-name">{t.river.titleAccent}</em>{after}</h2>
     <p class="lead">{t.river.lead}</p>
     <ol class="river__walk" role="list">
       {t.river.steps.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}
@@ -28,79 +22,11 @@ const [before, after] = t.river.title.split(t.river.titleAccent);
   </div>
 </section>
 
-<script>
-  const FADE = 0.7;
-  const media = document.querySelector<HTMLElement>('.river__media');
-  const video = media?.querySelector('video');
-  if (media && video) {
-    const playBtn = media.querySelector<HTMLButtonElement>('[data-play]')!;
-    const soundBtn = media.querySelector<HTMLButtonElement>('[data-sound]')!;
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches && !connection?.saveData;
-    let visible = false;
-    let loading: Promise<void> | undefined;
-
-    const paint = (btn: HTMLButtonElement, on: boolean) => {
-      btn.classList.toggle('is-on', on);
-      btn.setAttribute('aria-label', (on ? btn.dataset.on : btn.dataset.off)!);
-    };
-
-    // Workers static assets ignore Range requests, which Safari needs to stream: load the whole file first.
-    const load = () => (loading ??= fetch(`/videos/rio-${innerWidth < 900 ? 1080 : 1440}.mp4`)
-      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(String(res.status)))))
-      .then((blob) => { video.src = URL.createObjectURL(blob); })
-      .catch((err) => { loading = undefined; throw err; }));
-
-    const sync = async () => {
-      paint(playBtn, wanted);
-      if (!wanted || !visible) return video.pause();
-      try {
-        await load();
-        if (wanted && visible) await video.play();
-      } catch (err) {
-        if ((err as Error).name === 'AbortError') return;
-        wanted = false;
-        paint(playBtn, false);
-      }
-    };
-
-    // The photo underneath is the first frame, so fading out hides the jump back to the start.
-    video.addEventListener('timeupdate', () => {
-      video.classList.toggle('is-on', video.currentTime < video.duration - FADE);
-    });
-    video.addEventListener('ended', () => { video.currentTime = 0; void sync(); });
-    playBtn.addEventListener('click', () => { wanted = !wanted; void sync(); });
-    soundBtn.addEventListener('click', () => {
-      video.muted = !video.muted;
-      paint(soundBtn, !video.muted);
-      if (!video.muted && !wanted) { wanted = true; void sync(); }
-    });
-
-    new IntersectionObserver(([entry]) => { if (entry.isIntersecting && wanted) load().catch(() => {}); }, { rootMargin: '600px' }).observe(media);
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; void sync(); }, { threshold: 0.25 }).observe(media);
-    media.querySelector<HTMLElement>('.river__controls')!.hidden = false;
-  }
-</script>
-
 <style>
   .river { --edge: max(var(--gutter), calc((100vw - var(--container)) / 2)); padding-block: var(--space-section); }
-  .river__media { position: relative; margin-bottom: var(--space-2xl); }
-  .river__media :global(.river__main) { width: 100%; height: min(120vw, 620px); object-fit: cover; object-position: 50% 68%; }
-  .river__media .river__video { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
-  .river__media .river__video.is-on { opacity: 1; }
-  .river__controls { position: absolute; top: var(--space-md); right: var(--space-md); display: flex; gap: 8px; }
-  .river__controls[hidden] { display: none; }
-  .river__controls button {
-    display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
-    background: rgb(51 50 43 / 0.72); color: var(--cream); cursor: pointer;
-  }
-  .river__controls button:hover { background: var(--ink); }
-  .river__controls button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
-  .river__controls button:not(.is-on) :global(svg:last-child),
-  .river__controls button.is-on :global(svg:first-child) { display: none; }
+  .river__media { --focus-point: 50% 68%; height: min(120vw, 620px); margin-bottom: var(--space-2xl); }
   .river__text { padding-inline: var(--gutter); }
   .river h2 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 1.02; }
-  .river h2 em { color: var(--green); }
   .river .lead { margin-top: var(--space-lg); max-width: 44ch; }
   .river .btn { margin-top: var(--space-2xl); }
 
@@ -117,8 +43,7 @@ const [before, after] = t.river.title.split(t.river.titleAccent);
 
   @media (min-width: 900px) {
     .river { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
-    .river__media { order: 2; margin: 0; min-height: 760px; }
-    .river__media :global(.river__main) { position: absolute; inset: 0; height: 100%; }
+    .river__media { order: 2; height: auto; min-height: 760px; margin: 0; }
     .river__text { align-self: center; padding: var(--space-lg) 5rem var(--space-lg) var(--edge); }
   }
 </style>

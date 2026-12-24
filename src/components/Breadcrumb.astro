@@ -1,0 +1,15 @@
+---
+import { useT } from '../i18n/ui';
+import { url, type Lang } from '../i18n/routes';
+
+interface Props { lang: Lang; crumbs: { label: string; href?: string }[] }
+const { lang, crumbs } = Astro.props;
+const trail = [{ label: useT(lang).nav.home, href: url(lang, 'home') }, ...crumbs];
+---
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    {trail.map((c, i) => (
+      <li>{c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+    ))}
+  </ol>
+</nav>

@@ -1,4 +1,5 @@
 ---
+import RiverText from './RiverText.astro';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 import { useT, fmt } from '../i18n/ui';
@@ -20,7 +21,7 @@ const airports = [
     <div>
       <h2 id="here-title">{t.gettingHere.title}</h2>
       <ul class="here__facts" role="list">
-        <li><Icon name="pin" size={28} /><div><strong>{t.gettingHere.place}</strong>{t.gettingHere.placeText}</div></li>
+        <li><Icon name="pin" size={28} /><div><strong><RiverText text={t.gettingHere.place} /></strong>{t.gettingHere.placeText}</div></li>
         <li><Icon name="car" size={28} /><div><strong>{t.gettingHere.car}</strong>{t.gettingHere.carText}</div></li>
       </ul>
       <a class="btn btn--lg" href={mapHref} target="_blank" rel="noopener noreferrer" data-track="map_click">
@@ -50,7 +51,7 @@ const airports = [
   .here__facts { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); padding: 0; list-style: none; }
   .here__facts li { display: grid; grid-template-columns: 28px 1fr; gap: 16px; }
   .here__facts :global(svg) { margin-top: 2px; color: var(--gold); }
-  .here__facts strong { display: block; font-family: var(--font-serif); font-size: 1.375rem; font-weight: 400; line-height: 1.35; color: var(--olive); }
+  .here__facts strong { display: block; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; line-height: 1.35; color: var(--olive); }
   .here .btn { margin-top: var(--space-xl); }
   .here__map { display: block; width: 100%; height: 420px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); }
 

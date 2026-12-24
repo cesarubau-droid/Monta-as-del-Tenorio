@@ -146,6 +146,10 @@ export interface Tour {
   slug: string;
   image: string;
   name: L;
+  /** Part of the name highlighted in the page title. */
+  accent: L;
+  video?: { poster: string; small: string; large: string };
+  photos?: { id: string; caption: L }[];
   hours: number;
   price: Price | null;
   summary: L;
@@ -157,6 +161,14 @@ export const tours: Tour[] = [
     slug: 'tubing',
     image: 'tour-tubing',
     name: { en: 'Tubing on Río Celeste', es: 'Tubing en Río Celeste' },
+    accent: { en: 'Río Celeste', es: 'Río Celeste' },
+    video: { poster: 'tubing-video', small: '/videos/tubing-1280.mp4', large: '/videos/tubing-1280.mp4' },
+    photos: [
+      { id: 'tubing-1', caption: { en: 'Celebrating in the turquoise water', es: 'Celebrando en el agua turquesa' } },
+      { id: 'tubing-2', caption: { en: 'Getting the tubes ready', es: 'Alistando las boyas' } },
+      { id: 'tubing-3', caption: { en: 'Through the rapids', es: 'Entre los rápidos' } },
+      { id: 'tubing-4', caption: { en: 'A calm stretch of the river', es: 'Un tramo tranquilo del río' } },
+    ],
     hours: 2,
     price: { amount: 50, currency: 'USD', unit: 'person' },
     summary: {
@@ -178,6 +190,7 @@ export const tours: Tour[] = [
     slug: 'chocolate',
     image: 'tour-chocolate',
     name: { en: 'Chocolate Tour', es: 'Tour de Chocolate' },
+    accent: { en: 'Chocolate', es: 'Chocolate' },
     hours: 1.5,
     price: {
       amount: 35,
@@ -207,6 +220,14 @@ export const tours: Tour[] = [
     slug: 'night-walk',
     image: 'tour-night-walk',
     name: { en: 'Night Walk', es: 'Caminata Nocturna' },
+    accent: { en: 'Night', es: 'Nocturna' },
+    video: { poster: 'night-video', small: '/videos/night-1080.mp4', large: '/videos/night-1080.mp4' },
+    photos: [
+      { id: 'night-tour-1', caption: { en: 'Red-eyed tree frog', es: 'Rana de ojos rojos' } },
+      { id: 'night-tour-2', caption: { en: 'A bird asleep on its branch', es: 'Un pájaro dormido en su rama' } },
+      { id: 'night-tour-4', caption: { en: 'Small frog on a leaf', es: 'Ranita sobre una hoja' } },
+      { id: 'night-tour-3', caption: { en: 'Blue jeans frog', es: 'Rana blue jeans' } },
+    ],
     hours: 1.5,
     price: { amount: 40, currency: 'USD', unit: 'person' },
     summary: {

@@ -94,6 +94,17 @@ export const media: Record<string, MediaItem> = Object.fromEntries([
   photo('tours', 'tour-tubing', '3:2', 'A group getting ready for tubing in the turquoise water of Río Celeste', 'Un grupo listo para el tubing en el agua turquesa del Río Celeste'),
   ph('tours', 'tour-chocolate', '3:2', 'Hands with cacao pods / chocolate making', 'cacao and chocolate', 'cacao y chocolate'),
   photo('tours', 'tour-night-walk', '3:2', 'Frog on a leaf lit by a flashlight during the night walk', 'Rana sobre una hoja iluminada con linterna durante la caminata nocturna'),
+  // TOUR PAGES — *-video is the first frame of the matching file in public/videos
+  photo('tours', 'tubing-video', '4:3', 'Three guests in helmets float down Río Celeste on red tubes', 'Tres huéspedes con casco bajan el Río Celeste en boyas rojas'),
+  photo('tours', 'tubing-1', '4:5', 'A group raises their arms in the turquoise water of Río Celeste', 'Un grupo levanta los brazos en el agua turquesa del Río Celeste'),
+  photo('tours', 'tubing-2', '4:5', 'Red tubes at the edge of Río Celeste seen from above', 'Boyas rojas a la orilla del Río Celeste vistas desde arriba'),
+  photo('tours', 'tubing-3', '3:2', 'Red tubes passing rocks and white water', 'Boyas rojas pasando entre piedras y espuma'),
+  photo('tours', 'tubing-4', '3:2', 'A calm stretch of Río Celeste under the forest', 'Un tramo tranquilo del Río Celeste bajo el bosque'),
+  photo('tours', 'night-video', '9:16', 'Small yellow and orange frog on a leaf at night', 'Ranita amarilla y naranja sobre una hoja de noche'),
+  photo('tours', 'night-tour-1', '4:5', 'Red-eyed tree frog with blue sides on a palm at night', 'Rana de ojos rojos y costados azules sobre una palma de noche'),
+  photo('tours', 'night-tour-2', '4:5', 'Yellow bird sleeping on a branch', 'Pájaro amarillo durmiendo en una rama'),
+  photo('tours', 'night-tour-3', '3:2', 'Red frog with blue legs on a log', 'Rana roja de patas azules sobre un tronco'),
+  photo('tours', 'night-tour-4', '3:2', 'Small yellow and orange frog on a green leaf', 'Ranita amarilla y naranja sobre una hoja verde'),
   // GALLERY (4:3) — 4 per category
   photo('gallery/forest', 'forest-1', '4:3', 'Garden with flowering tropical plants next to one of the cabins', 'Jardín con plantas tropicales en flor junto a una de las cabañas'),
   photo('gallery/forest', 'forest-2', '4:3', 'A cabin among tropical plants and red flowers', 'Una cabaña entre plantas tropicales y flores rojas'),

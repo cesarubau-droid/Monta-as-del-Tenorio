@@ -1,0 +1,6 @@
+---
+/** Title text with "Río Celeste" in its own color. */
+interface Props { text: string }
+const parts = Astro.props.text.split(/(Río Celeste)/);
+---
+{parts.map((p) => (p === 'Río Celeste' ? <span class="river-name">{p}</span> : p))}
