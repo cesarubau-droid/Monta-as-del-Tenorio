@@ -12,8 +12,6 @@ export interface Faq {
   id: string;
   q: L;
   a: L;
-  /** Shown in the home page FAQ block (doc: tours, season, kids, kitchen, cancellation). */
-  home?: boolean;
 }
 
 const p = site.depositPercent;
@@ -21,7 +19,6 @@ const p = site.depositPercent;
 export const faqs: Faq[] = [
   {
     id: 'tours-included',
-    home: true,
     q: { en: 'What is included in the tours?', es: '¿Qué incluyen los tours?' },
     a: {
       en: 'Every tour — tubing (2 h), chocolate (1.5 h) and night walk (1.5 h) — is led by a specialized guide. Tours are booked separately from the cabins; tell us which ones you like and we will confirm details and availability by WhatsApp.',
@@ -30,7 +27,6 @@ export const faqs: Faq[] = [
   },
   {
     id: 'best-time',
-    home: true,
     q: { en: 'When is the best time to visit?', es: '¿Cuál es la mejor época para visitar?' },
     a: {
       en: 'Most guests stay 2–3 days, which is ideal to enjoy the forest, the river and a couple of tours without rushing. Write to us with your dates and we will share what to expect during your visit.',
@@ -39,7 +35,6 @@ export const faqs: Faq[] = [
   },
   {
     id: 'kids',
-    home: true,
     q: { en: 'Can we come with children?', es: '¿Podemos ir con niños?' },
     a: {
       en: 'Yes, families are very welcome — the Tenorio Cabin sleeps up to 7 guests. Include the number of children in your request so we can recommend the best cabin and tours for your family.',
@@ -48,7 +43,6 @@ export const faqs: Faq[] = [
   },
   {
     id: 'kitchen',
-    home: true,
     q: { en: 'Can we cook in the cabins?', es: '¿Podemos cocinar en las cabañas?' },
     a: {
       en: 'Yes. All cabins are equipped for cooking and you are welcome to bring your own food. Breakfast is included with every stay.',
@@ -57,7 +51,6 @@ export const faqs: Faq[] = [
   },
   {
     id: 'cancellation',
-    home: true,
     q: { en: 'How do reservations and cancellations work?', es: '¿Cómo funcionan las reservas y cancelaciones?' },
     a: {
       en: `Send us a reservation request, we confirm availability by WhatsApp and then send a PayPal link for a ${p}% deposit that confirms your booking. Cancellation conditions are shared with you in writing before you pay — see Reservations & Cancellations.`,

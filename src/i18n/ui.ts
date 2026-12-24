@@ -55,6 +55,19 @@ const en = {
     ],
     cta: 'Reserve my stay',
   },
+  gettingHere: {
+    title: 'Getting here',
+    place: 'Río Celeste, Guatuso',
+    placeText: 'Alajuela, Costa Rica, next to Tenorio Volcano.',
+    car: 'No 4x4 needed',
+    carText: 'Any type of vehicle can reach our property.',
+    airportsTitle: 'From the airport',
+    km: 'About {n} km',
+    drive: 'Around {n} hours by car',
+    lir: 'Liberia Airport (LIR)',
+    sjo: 'Juan Santamaría Airport (SJO)',
+    route: 'See route',
+  },
   highlights: {
     title: 'What makes this place special',
     items: [
@@ -148,8 +161,6 @@ const en = {
   faq: {
     kicker: 'FAQ',
     title: 'Frequently asked questions',
-    viewAll: 'View all FAQs',
-    hint: 'Tours, when to visit, children, cooking and reservations',
   },
   sustainability: {
     kicker: 'Sustainability',
@@ -446,6 +457,19 @@ const es: Dict = {
     ],
     cta: 'Reservar mi estadía',
   },
+  gettingHere: {
+    title: 'Cómo llegar',
+    place: 'Río Celeste, Guatuso',
+    placeText: 'Alajuela, Costa Rica, junto al Volcán Tenorio.',
+    car: 'No necesitas un 4x4',
+    carText: 'A nuestra propiedad llega cualquier tipo de vehículo.',
+    airportsTitle: 'Desde el aeropuerto',
+    km: 'Unos {n} km',
+    drive: 'Unas {n} horas en carro',
+    lir: 'Aeropuerto de Liberia (LIR)',
+    sjo: 'Aeropuerto Juan Santamaría (SJO)',
+    route: 'Ver ruta',
+  },
   highlights: {
     title: 'Lo que hace especial este lugar',
     items: [
@@ -539,8 +563,6 @@ const es: Dict = {
   faq: {
     kicker: 'Preguntas',
     title: 'Preguntas frecuentes',
-    viewAll: 'Ver todas las preguntas',
-    hint: 'Tours, cuándo venir, niños, cocina y reservas',
   },
   sustainability: {
     kicker: 'Sostenibilidad',
