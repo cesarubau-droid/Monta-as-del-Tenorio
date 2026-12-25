@@ -92,7 +92,7 @@ export const media: Record<string, MediaItem> = Object.fromEntries([
   photo('cabins', 'tapir-birdwatching', '3:2', 'Rocking chairs on the Tapir Cabin balcony facing the forest', 'Mecedoras en el balcón de la Cabaña Tapir frente al bosque'),
   photo('cabins', 'tapir-balcony', '4:5', 'Rocking chairs on the Tapir Cabin balcony facing the forest', 'Mecedoras en el balcón de la Cabaña Tapir frente al bosque'),
   // TOURS (3:2)
-  photo('tours', 'tour-tubing', '3:2', 'A group getting ready for tubing in the turquoise water of Río Celeste', 'Un grupo listo para el tubing en el agua turquesa del Río Celeste'),
+  photo('tours', 'tour-tubing', '3:2', 'Guide and three visitors tubing down the turquoise river through the forest', 'Guía y tres visitantes bajan en tubing por el río turquesa entre el bosque'),
   photo('tours', 'tour-chocolate', '3:2', 'Freshly picked yellow and red cacao pods', 'Mazorcas de cacao amarillas y rojas recién cosechadas'),
   photo('tours', 'tour-night-walk', '3:2', 'Guide pointing out a small frog on a leaf to three visitors with flashlights', 'Guía señala una ranita sobre una hoja a tres visitantes con linternas'),
   // TOUR PAGES — *-video is the first frame of the matching file in public/videos

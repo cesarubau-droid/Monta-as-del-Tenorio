@@ -44,6 +44,7 @@ const POSITION = {
   'chocolate-2': { x: 0.5, y: 0.45 },
   'chocolate-3': { x: 0.5, y: 0.51 },
   'chocolate-4': { x: 0.5, y: 0.6 },
+  'tour-tubing': { x: 0.5, y: 0.6 },
   'tubing-1': { x: 0.5, y: 0.55 },
   'tubing-2': { x: 0.5, y: 0.6 },
   'tubing-3': { x: 0.5, y: 0.6 },
