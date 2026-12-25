@@ -48,6 +48,7 @@ const POSITION = {
   'tubing-2': { x: 0.5, y: 0.6 },
   'tubing-3': { x: 0.5, y: 0.6 },
   'tubing-4': { x: 0.5, y: 0.6 },
+  'tour-night-walk': { x: 0.5, y: 0.47 },
   'night-tour-1': { x: 0.5, y: 0.5 },
   'night-tour-2': { x: 0.5, y: 0.5 },
   'night-tour-3': { x: 0.6, y: 0.58 },
